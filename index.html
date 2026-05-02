@@ -826,11 +826,1125 @@ const LESSONS = [
 },
 
 // ──────────────────────────────
-// 第 3–30 回（Coming Soon）
+// 第 3 回
 // ──────────────────────────────
-...Array.from({length: 28}, (_, i) => ({
-  id: i + 3,
-  title: UPCOMING_TITLES[i],
+{
+  id: 3,
+  title: '布林代數基礎：AND、OR、NOT 的世界',
+  tagline: '用數學語言描述「真」與「假」，邏輯閘的理論根基',
+  tags: ['布林代數', '邏輯運算', '真值表', '布林定理'],
+  content: `
+<h2>一、什麼是布林代數？</h2>
+<p>1854 年，英國數學家<strong>喬治·布爾（George Boole）</strong>出版了《思維規律的研究》，提出了一套用數學方式描述「邏輯推理」的系統。他的核心想法非常大膽：把人類的「是/否」判斷、「且/或」關係，全部用代數式子表達出來。</p>
+<p>這套系統後來被稱為<strong>布林代數（Boolean Algebra）</strong>。它和我們學過的普通代數最大的差異是：布林代數的變數只有兩個可能的值——<strong>0（假，False）</strong>或<strong>1（真，True）</strong>。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>想像一道法庭判決：「被告必須同時滿足：有動機 AND 有機會 AND 有物證，才能定罪。」這句話本質上就是布林運算——AND 代表「同時成立」。法官的推理邏輯，跟 CPU 內部的運算邏輯，數學結構完全一樣。布爾只是把這件事「數學化」了。</p>
+</div>
+
+<h2>二、三個最基本的布林運算</h2>
+<p>整個布林代數建立在三個基本運算之上，所有複雜的邏輯都可以由這三個組合而成：</p>
+
+<div class="term-grid">
+  <div class="term-card">
+    <div class="term-en">AND（邏輯與）</div>
+    <div class="term-zh">符號：A · B 或 AB</div>
+    <div class="term-desc">「兩個都是 1，結果才是 1。」就像串聯電路：兩個開關都打開，燈才亮。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">OR（邏輯或）</div>
+    <div class="term-zh">符號：A + B</div>
+    <div class="term-desc">「任一個是 1，結果就是 1。」像並聯電路：任一開關打開，燈就亮。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">NOT（邏輯非）</div>
+    <div class="term-zh">符號：Ā 或 A'</div>
+    <div class="term-desc">「輸入 0 輸出 1，輸入 1 輸出 0。」完全翻轉，最簡單的運算。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Boolean Variable</div>
+    <div class="term-zh">布林變數</div>
+    <div class="term-desc">只能取 0 或 1 的變數。例如 A=1 代表「條件成立」，A=0 代表「條件不成立」。</div>
+  </div>
+</div>
+
+<h2>三、真值表——窮舉所有可能</h2>
+<p><strong>真值表（Truth Table）</strong>是列出某個布林函數在所有輸入組合下輸出值的表格。這是驗證邏輯電路最重要的工具。</p>
+<p>對於 n 個輸入變數，共有 2ⁿ 種組合，所以真值表有 2ⁿ 行。</p>
+
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th><th>NOT A</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>真值表填寫技巧：輸入欄從右邊的變數開始，每 2⁰=1 行交替一次；往左每欄加倍：每 2¹=2 行交替、每 2²=4 行交替……這樣就能系統性地不遺漏任何輸入組合。</p>
+</div>
+
+<h2>四、布林代數的基本定律</h2>
+<p>布林代數有一套定律，可以用來化簡複雜的邏輯式，就像普通代數的因式分解一樣。以下是最重要的幾條：</p>
+
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>定律名稱</th><th>AND 形式</th><th>OR 形式</th></tr></thead>
+  <tbody>
+    <tr><td>同一律</td><td>A · 1 = A</td><td>A + 0 = A</td></tr>
+    <tr><td>零一律</td><td>A · 0 = 0</td><td>A + 1 = 1</td></tr>
+    <tr><td>冪等律</td><td>A · A = A</td><td>A + A = A</td></tr>
+    <tr><td>互補律</td><td>A · Ā = 0</td><td>A + Ā = 1</td></tr>
+    <tr><td>雙重否定</td><td colspan="2">Ā̄ = A（否定的否定等於原值）</td></tr>
+    <tr><td>交換律</td><td>A · B = B · A</td><td>A + B = B + A</td></tr>
+    <tr><td>結合律</td><td>(A·B)·C = A·(B·C)</td><td>(A+B)+C = A+(B+C)</td></tr>
+    <tr><td>分配律</td><td>A·(B+C) = AB+AC</td><td>A+(B·C) = (A+B)·(A+C)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout warning">
+  <span class="callout-icon"></span>
+  <p>布林代數的分配律有個陷阱：<strong>OR 對 AND 也可以分配</strong>（A+(B·C) = (A+B)·(A+C)），這在普通代數是不成立的（a+(b×c) ≠ (a+b)×(a+c)）。這是布林代數與普通代數最大的結構差異之一，初學者很容易在這裡出錯。</p>
+</div>
+
+<h2>五、德摩根定理——最重要的化簡工具</h2>
+<p><strong>德摩根定理（De Morgan's Theorem）</strong>是布林代數中最實用的定理，它告訴我們如何在 AND 和 OR 之間互相轉換：</p>
+
+<div class="code-block"><code><span class="c">// 德摩根定理（兩條）</span>
+
+第一條：<span class="v">NOT(A AND B) = (NOT A) OR (NOT B)</span>
+        (AB)' = A' + B'
+        「AND 的補」= 「各自取補後 OR」
+
+第二條：<span class="v">NOT(A OR B) = (NOT A) AND (NOT B)</span>
+        (A+B)' = A' · B'
+        「OR 的補」= 「各自取補後 AND」
+
+<span class="c">// 記憶口訣：</span>
+<span class="s">「打破橫槓，運算子翻轉」</span>
+  (ABCD)' → A'+B'+C'+D'   （AND → OR，每個變數各自取補）
+  (A+B+C)' → A'·B'·C'    （OR → AND，每個變數各自取補）</code></div>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>德摩根定理的生活版本：「不是（今天下雨 AND 帶傘）」= 「今天沒下雨 OR 沒帶傘」。這兩句話的意思完全相同，只是描述方式不同。邏輯電路設計師常用德摩根定理把「需要 NAND 閘」的電路轉換成「用 NOR 閘」實作，因為某些製程 NOR 更便宜。</p>
+</div>
+
+<h2>六、SVG 圖解：布林運算的文氏圖（Venn Diagram）</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <!-- AND -->
+    <text x="83" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a2e" font-family="sans-serif">A AND B</text>
+    <circle cx="65" cy="95" r="45" fill="#eaf4fb" stroke="#2471a3" stroke-width="1.5" opacity="0.8"/>
+    <circle cx="101" cy="95" r="45" fill="#eafaf1" stroke="#1e8449" stroke-width="1.5" opacity="0.8"/>
+    <!-- AND intersection shaded -->
+    <clipPath id="clipA"><circle cx="65" cy="95" r="45"/></clipPath>
+    <circle cx="101" cy="95" r="45" fill="#c0392b" opacity="0.35" clip-path="url(#clipA)"/>
+    <text x="38" y="98" font-size="12" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="118" y="98" font-size="12" fill="#1e8449" font-family="JetBrains Mono" font-weight="600">B</text>
+    <text x="83" y="155" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">只有交集 = 1</text>
+
+    <!-- OR -->
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a2e" font-family="sans-serif">A OR B</text>
+    <circle cx="232" cy="95" r="45" fill="#c0392b" stroke="#c0392b" stroke-width="1.5" opacity="0.3"/>
+    <circle cx="268" cy="95" r="45" fill="#c0392b" stroke="#c0392b" stroke-width="1.5" opacity="0.3"/>
+    <text x="205" y="98" font-size="12" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="285" y="98" font-size="12" fill="#1e8449" font-family="JetBrains Mono" font-weight="600">B</text>
+    <text x="250" y="155" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">聯集都 = 1</text>
+
+    <!-- NOT -->
+    <text x="418" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a2e" font-family="sans-serif">NOT A</text>
+    <rect x="375" y="50" width="86" height="90" rx="6" fill="#c0392b" opacity="0.2" stroke="#c0392b" stroke-width="1"/>
+    <circle cx="418" cy="95" r="38" fill="#fafaf7" stroke="#2471a3" stroke-width="1.5"/>
+    <text x="418" y="100" text-anchor="middle" font-size="12" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="418" y="155" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">A 以外的部分 = 1</text>
+  </svg>
+  <figcaption>圖 3-1　三種基本布林運算的文氏圖。紅色區域代表輸出為 1 的範圍。</figcaption>
+</div>
+
+<h2>七、布林運算的硬體對應</h2>
+<p>布林代數不只是數學——它每一個運算子都對應到一種實體的邏輯閘電路：</p>
+
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>布林運算</th><th>電路元件</th><th>物理實作</th></tr></thead>
+  <tbody>
+    <tr><td>AND</td><td>AND 閘</td><td>串聯的電晶體開關</td></tr>
+    <tr><td>OR</td><td>OR 閘</td><td>並聯的電晶體開關</td></tr>
+    <tr><td>NOT</td><td>NOT 閘（反相器）</td><td>單個 CMOS 電晶體對</td></tr>
+    <tr><td>NAND</td><td>NAND 閘</td><td>AND 後接 NOT，製造最簡單</td></tr>
+    <tr><td>NOR</td><td>NOR 閘</td><td>OR 後接 NOT</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>布林代數的終極意義：它把「思維邏輯」和「電路設計」統一在同一套數學語言之下。工程師先在紙上用布林式化簡邏輯，再把化簡後的式子直接轉成電路圖，最後在晶片上實作。整個流程從抽象到具體，布林代數是橋樑。</p>
+</div>
+  `,
+  quizzes: [
+    {
+      q: '下列哪個布林式恆等於 0？',
+      opts: ['A. A + Ā', 'B. A · Ā', 'C. A + 0', 'D. A · 1'],
+      ans: 1,
+      explain: '答案是 B。互補律：A · Ā = 0。一個變數和它的補數做 AND，因為它們永遠不會同時為 1，所以結果恆為 0。反過來，A + Ā = 1（恆為 1）。'
+    },
+    {
+      q: '根據德摩根定理，(A + B)\'  等於？',
+      opts: ["A. A' + B'", "B. A' · B'", 'C. A · B', "D. A' · B"],
+      ans: 1,
+      explain: "答案是 B。德摩根第二定理：(A+B)' = A' · B'。記憶口訣：打破橫槓（取整體的補），運算子從 OR(+) 翻轉成 AND(·)，並且每個變數各自取補。"
+    },
+    {
+      q: '布林式 A · (A + B) 化簡後等於？',
+      opts: ['A. A + B', 'B. A · B', 'C. A', 'D. B'],
+      ans: 2,
+      explain: '答案是 C，等於 A。這是吸收律（Absorption Law）的應用：A · (A + B) = A·A + A·B = A + A·B = A·(1 + B) = A·1 = A。也可以直觀理解：如果 A=0，整個式子無論 B 是什麼都是 0；如果 A=1，A+B 也必定是 1，所以整個式子就是 1。所以結果完全由 A 決定。'
+    },
+    {
+      q: '3 個輸入變數的真值表共有幾行（不含標題行）？',
+      opts: ['A. 3 行', 'B. 6 行', 'C. 8 行', 'D. 16 行'],
+      ans: 2,
+      explain: '答案是 C。n 個輸入變數的真值表有 2ⁿ 行。3 個變數 = 2³ = 8 行（000, 001, 010, 011, 100, 101, 110, 111）。這就是為什麼輸入變數超過 4 個時，真值表會變得非常龐大（2⁴=16、2⁵=32、2⁸=256 行）。'
+    },
+    {
+      q: '布林運算中，OR 的分配律 A+(B·C) = (A+B)·(A+C)，這個式子在普通代數中是否成立？用 A=0, B=1, C=1 驗證。',
+      opts: ['A. 成立，兩邊都等於 2', 'B. 不成立，普通代數左邊=1，右邊=4', 'C. 不成立，普通代數左邊=1，右邊=2', 'D. 成立，兩邊都等於 1'],
+      ans: 2,
+      explain: '答案是 C。布林代數：左邊 = 0+(1·1)=0+1=1；右邊 = (0+1)·(0+1)=1·1=1，相等 ✓。普通代數：左邊 = 0+(1×1)=1；右邊 = (0+1)×(0+1)=1×1=1，這組剛好相等。改用 A=2,B=3,C=4：左邊=2+(3×4)=14；右邊=(2+3)×(2+4)=5×6=30，不相等。這說明布林代數的 OR 分配律在普通代數中並不普遍成立。'
+    }
+  ]
+},
+
+// ──────────────────────────────
+// 第 4 回
+// ──────────────────────────────
+{
+  id: 4,
+  title: 'NOT 閘與反相器：翻轉信號的魔法',
+  tagline: '最簡單的邏輯閘，卻是所有複雜電路的靈魂',
+  tags: ['NOT 閘', '反相器', 'CMOS', '電晶體', '氣泡符號'],
+  content: `
+<h2>一、最簡單的閘，最深刻的意義</h2>
+<p>在所有邏輯閘裡，NOT 閘是輸入輸出最少的一個：一個輸入，一個輸出。功能也最直白——把 0 變成 1，把 1 變成 0。就像一面鏡子，把所有東西上下翻轉。</p>
+<p>但別小看它的簡單。<strong>NOT 閘（反相器，Inverter）</strong>是所有複雜邏輯的基礎之一。沒有「否定」，就無法建立 NAND、NOR，也就無法建立加法器、計數器、甚至整個 CPU。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>想像一個「自動門」：偵測到有人 → 門打開（1）。加上 NOT 閘之後，邏輯就反轉了：偵測到有人 → NOT → 0 → 門關閉。這種「反向控制」在電路設計中極為常見——低電位有效（Active Low）的設計就是利用 NOT 的概念。例如很多晶片的「重置腳位」標示為 RESET̄，上面有橫線，意思是「給 0 才觸發重置」。</p>
+</div>
+
+<h2>二、NOT 閘的真值表與布林表示</h2>
+
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>輸入 A</th><th>輸出 Y = A'（NOT A）</th><th>說明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td>低電壓輸入 → 高電壓輸出</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td>高電壓輸入 → 低電壓輸出</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>NOT 閘的布林表示有幾種常見寫法：</p>
+<div class="code-block"><code>Y = A'        <span class="c">// 撇號表示法（最常用）</span>
+Y = Ā         <span class="c">// 上橫線表示法（教科書常見）</span>
+Y = ¬A        <span class="c">// 邏輯符號表示法</span>
+Y = NOT(A)    <span class="c">// 程式語言風格</span>
+Y = !A        <span class="c">// C / JavaScript 語法</span></code></div>
+
+<h2>三、NOT 閘的電路符號與「氣泡」慣例</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <!-- NOT gate shape (triangle + bubble) -->
+    <!-- input wire -->
+    <line x1="60" y1="80" x2="120" y2="80" stroke="#2471a3" stroke-width="2"/>
+    <!-- triangle body -->
+    <polygon points="120,50 120,110 175,80" fill="#eafaf1" stroke="#1e8449" stroke-width="2"/>
+    <!-- bubble circle -->
+    <circle cx="182" cy="80" r="7" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+    <!-- output wire -->
+    <line x1="189" y1="80" x2="250" y2="80" stroke="#c0392b" stroke-width="2"/>
+    <!-- labels -->
+    <text x="75" y="68" font-size="13" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="230" y="68" font-size="13" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">A'</text>
+    <text x="148" y="140" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">三角形 = 緩衝器，圓圈 = 反相（氣泡）</text>
+
+    <!-- CMOS inverter schematic -->
+    <text x="360" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a2e" font-family="sans-serif">CMOS 反相器</text>
+    <!-- VDD -->
+    <text x="360" y="48" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">VDD (+)</text>
+    <line x1="360" y1="52" x2="360" y2="70" stroke="#1a1a2e" stroke-width="1.5"/>
+    <!-- PMOS (top) -->
+    <rect x="335" y="70" width="50" height="26" rx="4" fill="#eaf4fb" stroke="#2471a3" stroke-width="1.5"/>
+    <text x="360" y="87" text-anchor="middle" font-size="10" fill="#2471a3" font-family="sans-serif">PMOS</text>
+    <!-- mid wire -->
+    <line x1="360" y1="96" x2="360" y2="114" stroke="#1a1a2e" stroke-width="1.5"/>
+    <!-- NMOS (bottom) -->
+    <rect x="335" y="114" width="50" height="26" rx="4" fill="#eafaf1" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="360" y="131" text-anchor="middle" font-size="10" fill="#1e8449" font-family="sans-serif">NMOS</text>
+    <!-- GND -->
+    <line x1="360" y1="140" x2="360" y2="155" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="360" y="163" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">GND (−)</text>
+    <!-- Input wire -->
+    <line x1="290" y1="114" x2="335" y2="114" stroke="#c0392b" stroke-width="1.5"/>
+    <line x1="290" y1="114" x2="290" y2="83" stroke="#c0392b" stroke-width="1.5"/>
+    <line x1="290" y1="83" x2="335" y2="83" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="278" y="99" font-size="11" fill="#c0392b" font-family="JetBrains Mono">IN</text>
+    <!-- Output wire -->
+    <line x1="385" y1="107" x2="420" y2="107" stroke="#b7950b" stroke-width="1.5"/>
+    <text x="422" y="111" font-size="11" fill="#b7950b" font-family="JetBrains Mono">OUT</text>
+  </svg>
+  <figcaption>圖 4-1　左：NOT 閘電路符號（三角形 + 氣泡）。右：CMOS 反相器由一個 PMOS 和一個 NMOS 電晶體組成。</figcaption>
+</div>
+
+<div class="callout def">
+  <span class="callout-icon"></span>
+  <p><strong>氣泡符號（Bubble Notation）：</strong>在電路圖中，小圓圈（氣泡）代表「反相」。出現在輸出端代表輸出被反相；出現在輸入端代表該輸入低電位有效。這個慣例讓工程師可以用「在既有閘加上氣泡」的方式表達反相，而不用另外畫一個 NOT 閘，電路圖更簡潔。</p>
+</div>
+
+<h2>四、CMOS 反相器——NOT 閘的物理實作</h2>
+<p>現代數位電路幾乎全部使用 <strong>CMOS（互補式金屬氧化物半導體）</strong>技術。一個 CMOS 反相器由兩個電晶體組成：</p>
+
+<div class="term-grid">
+  <div class="term-card">
+    <div class="term-en">PMOS 電晶體</div>
+    <div class="term-zh">P 型（上方）</div>
+    <div class="term-desc">輸入為 0（低電壓）時導通，連接 VDD（高電位），輸出拉高到 1。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">NMOS 電晶體</div>
+    <div class="term-zh">N 型（下方）</div>
+    <div class="term-desc">輸入為 1（高電壓）時導通，連接 GND（低電位），輸出拉低到 0。</div>
+  </div>
+</div>
+
+<div class="code-block"><code><span class="c">// CMOS 反相器工作原理</span>
+
+輸入 = <span class="bit-0">0</span>（低電壓）
+  → PMOS 導通（P 型對低電壓有反應）
+  → NMOS 截止
+  → 輸出連接到 VDD → 輸出 = <span class="bit-1">1</span>
+
+輸入 = <span class="bit-1">1</span>（高電壓）
+  → PMOS 截止
+  → NMOS 導通（N 型對高電壓有反應）
+  → 輸出連接到 GND → 輸出 = <span class="bit-0">0</span>
+
+<span class="c">// 任何時刻只有一個電晶體導通</span>
+<span class="c">// 靜態功耗極低（這是 CMOS 的最大優點）</span></code></div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>CMOS 的「互補」指的正是 PMOS 和 NMOS 的行為互補：一個對高電壓有反應，另一個對低電壓有反應。在穩定狀態下，兩個電晶體絕對不會同時導通，所以不會形成從 VDD 到 GND 的直接通路，靜態功耗幾乎為零。這是為什麼現代晶片可以在一個很小的面積上集成數十億個電晶體——每個電晶體平均功耗可以做到極低。</p>
+</div>
+
+<h2>五、雙重否定與信號還原</h2>
+<p>把兩個 NOT 閘串聯，輸出就回到原始輸入——這叫做<strong>緩衝器（Buffer）</strong>的效果。</p>
+<div class="code-block"><code>A → [NOT] → A' → [NOT] → A''= A
+
+<span class="c">// 雙重否定律：(A')' = A</span>
+
+實際應用：
+  訊號在長距離傳輸後會衰減（電壓降低）
+  兩個 NOT 閘串聯可以「整形」訊號：
+  弱的 1 → 反相器輸出乾淨的 0 → 再次反相 → 乾淨的強 1
+  這就是訊號驅動器（Driver）的工作原理</code></div>
+
+<h2>六、低電位有效（Active Low）的設計哲學</h2>
+<p>在數位電路設計中，有很多控制信號被設計成「低電位有效」，例如晶片的 <strong>CS̄（Chip Select）</strong>、<strong>WE̅（Write Enable）</strong>。這背後有深刻的工程考量：</p>
+<p>電路在斷電、未連接、或受到干擾時，電壓往往飄向低電位（0）。如果重要的控制信號設計成「高電位才觸發」，那麼在任何不確定狀態下，控制信號默認為「不動作」，電路更安全。這種「預設安全（Fail-Safe）」設計哲學廣泛應用於工業控制、航空電子和醫療設備。</p>
+
+<div class="callout warning">
+  <span class="callout-icon"></span>
+  <p>常見誤解：「NOT 閘只是一個小零件，不重要。」事實上，NOT 閘（反相器）是 CMOS 製程中最基礎的單元，幾乎所有複雜邏輯閘都是由 NOT 閘衍生出來的。NAND 閘 = AND + NOT；NOR 閘 = OR + NOT。整個數位電路的「否定能力」都依賴反相器。有人說：「如果你只能在一種閘中選一種，選 NAND——因為光靠 NAND 就能建出所有邏輯。」而 NAND 的核心，就是一個 NOT。</p>
+</div>
+  `,
+  quizzes: [
+    {
+      q: 'NOT 閘的輸入為 0 時，輸出為何？',
+      opts: ['A. 0', 'B. 1', 'C. 不確定', 'D. 依電路決定'],
+      ans: 1,
+      explain: '答案是 B。NOT 閘的定義就是反相：輸入 0 → 輸出 1；輸入 1 → 輸出 0。這是最基本的邏輯閘，行為完全確定，不存在「不確定」的情況（除非電路損壞）。'
+    },
+    {
+      q: 'CMOS 反相器由哪兩種電晶體組成？',
+      opts: ['A. 兩個 NMOS', 'B. 兩個 PMOS', 'C. 一個 PMOS 和一個 NMOS', 'D. 一個 NPN 和一個 PNP 雙極性電晶體'],
+      ans: 2,
+      explain: '答案是 C。CMOS 反相器由一個 PMOS（上方，連接 VDD）和一個 NMOS（下方，連接 GND）組成。兩者行為互補：輸入低電位時 PMOS 導通（輸出高），輸入高電位時 NMOS 導通（輸出低）。這種互補設計使靜態功耗極低。'
+    },
+    {
+      q: '電路符號中，「氣泡（小圓圈）」代表什麼？',
+      opts: ['A. 代表電路有問題', 'B. 代表反相（取 NOT）', 'C. 代表電源連接點', 'D. 代表訊號延遲'],
+      ans: 1,
+      explain: '答案是 B。在數位邏輯電路符號中，小圓圈（氣泡）統一代表「反相」操作。出現在輸出端表示輸出被反相（如 NAND 閘的輸出端有氣泡）；出現在輸入端表示低電位有效（Active Low）。這是 IEEE/ANSI 電路圖標準的一部分。'
+    },
+    {
+      q: '兩個 NOT 閘串聯（雙重否定）的效果等同於？',
+      opts: ['A. AND 閘', 'B. OR 閘', 'C. 緩衝器（Buffer）', 'D. XOR 閘'],
+      ans: 2,
+      explain: '答案是 C。A → NOT → A\' → NOT → A（雙重否定等於原值）。兩個反相器串聯後，輸入和輸出的邏輯值相同，功能上等同於緩衝器。但實際應用中，這樣做是為了「整形」訊號——恢復衰減的電壓到標準邏輯電位，而不是單純的邏輯等效。'
+    },
+    {
+      q: '控制信號設計成「低電位有效（Active Low）」的主要原因是？',
+      opts: ['A. 節省成本，低電壓元件比較便宜', 'B. 電路預設安全：未連接或干擾時訊號為低，系統不誤動作', 'C. 提高運算速度，低電壓切換更快', 'D. 符合 ASCII 編碼的 0/1 對應規則'],
+      ans: 1,
+      explain: '答案是 B。這是「預設安全（Fail-Safe）」的設計哲學：電路在未連接、斷電或受雜訊干擾時，電位往往飄向低電位（邏輯 0）。如果重要的使能/重置信號被設計成低電位有效，那麼在這種「不確定」狀態下，系統默認處於「未啟動/未重置」的安全狀態，不會誤觸發危險動作。'
+    }
+  ]
+},
+
+// ──────────────────────────────
+// 第 5 回
+// ──────────────────────────────
+{
+  id: 5,
+  title: 'AND 閘：「同時滿足」才給通過',
+  tagline: '串聯開關的數學本質，從電路到晶片的核心積木',
+  tags: ['AND 閘', '邏輯乘法', '真值表', 'CMOS'],
+  content: `
+<h2>一、AND 閘是什麼？</h2>
+<p>如果說 NOT 閘是最簡單的邏輯閘（一個輸入、一個輸出），那麼 <strong>AND 閘</strong>就是第一個真正能「做決策」的閘——它有兩個（或更多）輸入，只有當<strong>所有輸入都是 1</strong> 時，輸出才是 1。</p>
+<p>AND 閘的名字直接來自英文邏輯詞「AND（且）」。在日常語言裡，「你必須有票 AND 有身分證才能入場」——這句話的邏輯結構和 AND 閘完全相同：兩個條件都滿足，才通過。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>想像一條需要兩把鑰匙才能打開的保險箱。鑰匙 A 和鑰匙 B 必須<strong>同時</strong>插入並轉動，箱子才會開啟。只有一把鑰匙？對不起，箱子紋絲不動。這就是 AND 閘的物理直覺——它是一個「雙重驗證」機制，現代銀行的雙人授權、核武器的雙鑰啟動系統，邏輯上都是 AND 閘的巨大化版本。</p>
+</div>
+
+<h2>二、AND 閘的真值表</h2>
+<p>兩個輸入的 AND 閘有 2² = 4 種輸入組合，完整真值表如下：</p>
+
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>輸入 A</th><th>輸入 B</th><th>輸出 Y = A · B</th><th>說明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td>兩者皆假 → 假</td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td>A 假，不管 B → 假</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td>B 假，不管 A → 假</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td>兩者皆真 → 真</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>記憶訣竅：AND 閘的輸出，只有「全 1 才輸出 1」，其餘三種情況（包括全 0）都輸出 0。換言之，只要有任何一個輸入是 0，AND 閘的輸出就一定是 0。這個特性使 AND 閘在電路設計中常被用來做「遮罩（Masking）」——用一個控制訊號決定「讓不讓另一個訊號通過」。</p>
+</div>
+
+<h2>三、AND 閘的電路符號</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <!-- input wires A -->
+    <line x1="60" y1="70" x2="160" y2="70" stroke="#2471a3" stroke-width="2"/>
+    <text x="30" y="75" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <!-- input wires B -->
+    <line x1="60" y1="110" x2="160" y2="110" stroke="#2471a3" stroke-width="2"/>
+    <text x="30" y="115" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">B</text>
+    <!-- AND gate body: flat left + D-shape right -->
+    <path d="M160,55 L160,125 L195,125 Q240,125 240,90 Q240,55 195,55 Z" fill="#eafaf1" stroke="#1e8449" stroke-width="2.5"/>
+    <!-- output wire -->
+    <line x1="240" y1="90" x2="320" y2="90" stroke="#c0392b" stroke-width="2"/>
+    <text x="328" y="95" font-size="14" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Y</text>
+    <!-- label -->
+    <text x="185" y="95" text-anchor="middle" font-size="13" fill="#1e8449" font-family="sans-serif" font-weight="600">AND</text>
+    <!-- truth table mini inside diagram -->
+    <rect x="370" y="45" width="110" height="100" rx="6" fill="#f5f4ef" stroke="#d5d3ca" stroke-width="1"/>
+    <text x="425" y="62" text-anchor="middle" font-size="10" fill="#8888aa" font-family="sans-serif">真值表</text>
+    <text x="390" y="78" font-size="11" fill="#8888aa" font-family="JetBrains Mono">A  B  Y</text>
+    <text x="390" y="93" font-size="11" fill="#2471a3" font-family="JetBrains Mono">0  0  0</text>
+    <text x="390" y="107" font-size="11" fill="#2471a3" font-family="JetBrains Mono">0  1  0</text>
+    <text x="390" y="121" font-size="11" fill="#2471a3" font-family="JetBrains Mono">1  0  0</text>
+    <text x="390" y="135" font-size="11" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">1  1  1</text>
+  </svg>
+  <figcaption>圖 5-1　AND 閘電路符號（D 形外框）與真值表。只有 A=1 且 B=1 時，輸出 Y=1。</figcaption>
+</div>
+
+<h2>四、AND 閘的布林代數表示</h2>
+<p>AND 運算有多種書寫方式，在不同教科書和程式語言中你都會看到：</p>
+<div class="code-block"><code><span class="c">// AND 運算的各種符號表示</span>
+
+數學符號：  Y = A · B   （點號，類比乘法）
+簡寫：      Y = AB      （省略點號，最常見）
+集合論：    Y = A ∩ B   （交集）
+程式語言：  Y = A && B  （C / JavaScript）
+            Y = A and B （Python）
+            Y = A & B   （位元 AND）
+硬體描述：  Y = A AND B （VHDL / Verilog）</code></div>
+
+<div class="callout def">
+  <span class="callout-icon"></span>
+  <p><strong>為什麼 AND 像「乘法」？</strong>因為布林代數裡 AND 和普通乘法有相同的代數性質：A·0 = 0（任何數乘以 0 等於 0），A·1 = A（乘以 1 不變），A·A = A（自乘等於自己）。這個類比讓布林代數可以用熟悉的代數規則來化簡邏輯式。</p>
+</div>
+
+<h2>五、AND 閘的 CMOS 電路實作</h2>
+<p>實際上，CMOS 技術中並<strong>不能</strong>直接做出 AND 閘——只能先做出 NAND 閘（下一回會詳述），再串接一個 NOT 閘來得到 AND。這也是為什麼 NAND 閘被稱為「萬能積木」。</p>
+<p>一個標準的 2 輸入 CMOS AND 閘需要 6 個電晶體（4 個組成 NAND + 2 個組成 NOT）。</p>
+
+<div class="diagram">
+  <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <!-- NAND block -->
+    <rect x="60" y="50" width="120" height="70" rx="8" fill="#eaf4fb" stroke="#2471a3" stroke-width="1.5"/>
+    <text x="120" y="88" text-anchor="middle" font-size="13" fill="#2471a3" font-family="sans-serif" font-weight="600">NAND</text>
+    <text x="120" y="103" text-anchor="middle" font-size="10" fill="#8888aa" font-family="sans-serif">4 電晶體</text>
+    <!-- wires in -->
+    <line x1="20" y1="70" x2="60" y2="70" stroke="#1a1a2e" stroke-width="1.5"/>
+    <line x1="20" y1="100" x2="60" y2="100" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="6" y="74" font-size="12" fill="#2471a3" font-family="JetBrains Mono">A</text>
+    <text x="6" y="104" font-size="12" fill="#2471a3" font-family="JetBrains Mono">B</text>
+    <!-- NAND output bubble -->
+    <circle cx="192" cy="85" r="6" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>
+    <line x1="198" y1="85" x2="230" y2="85" stroke="#c0392b" stroke-width="1.5"/>
+    <!-- NOT block -->
+    <rect x="230" y="60" width="100" height="50" rx="8" fill="#eafaf1" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="280" y="88" text-anchor="middle" font-size="13" fill="#1e8449" font-family="sans-serif" font-weight="600">NOT</text>
+    <text x="280" y="103" text-anchor="middle" font-size="10" fill="#8888aa" font-family="sans-serif">2 電晶體</text>
+    <!-- output -->
+    <line x1="330" y1="85" x2="400" y2="85" stroke="#c0392b" stroke-width="2"/>
+    <text x="408" y="90" font-size="13" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Y=AB</text>
+    <!-- total label -->
+    <text x="250" y="148" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">共需 6 個 CMOS 電晶體</text>
+  </svg>
+  <figcaption>圖 5-2　CMOS AND 閘的實作：NAND 閘（4 電晶體）+ NOT 閘（2 電晶體）串接。</figcaption>
+</div>
+
+<h2>六、AND 閘的三個輸入擴展</h2>
+<p>AND 閘可以擴展到 3 個或更多輸入。3 輸入 AND 閘的規則相同：<strong>全部輸入為 1，才輸出 1</strong>。</p>
+<div class="code-block"><code><span class="c">// 3 輸入 AND 閘</span>
+Y = A · B · C
+
+<span class="c">// 真值表（只列出輸出為 1 的行）</span>
+A=<span class="bit-1">1</span>, B=<span class="bit-1">1</span>, C=<span class="bit-1">1</span>  →  Y=<span class="bit-1">1</span>   （只有這一種情況！）
+
+<span class="c">// 其餘 7 種組合（含有任何 0）輸出皆為 0</span>
+A=0, B=0, C=0  →  Y=0
+A=0, B=0, C=1  →  Y=0
+A=0, B=1, C=0  →  Y=0
+... （共 7 種情況輸出 0）</code></div>
+
+<h2>七、AND 閘的實際應用</h2>
+<div class="term-grid">
+  <div class="term-card">
+    <div class="term-en">Enable / Disable</div>
+    <div class="term-zh">致能控制</div>
+    <div class="term-desc">把「資料訊號」和「致能訊號」接到 AND 閘兩端。致能=0 時，不論資料為何，輸出永遠是 0，相當於「關閉」該信號通路。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Bit Masking</div>
+    <div class="term-zh">位元遮罩</div>
+    <div class="term-desc">程式中用 AND 保留特定位元：0xFF00 AND 資料 → 只保留高 8 位，低 8 位清零。IP 位址計算子網路遮罩就是這個原理。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Coincidence Detection</div>
+    <div class="term-zh">同時偵測</div>
+    <div class="term-desc">偵測多個事件是否同時發生。例如：「電壓過高 AND 電流過大」同時成立才觸發保護電路，避免誤動作。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Address Decoding</div>
+    <div class="term-zh">位址解碼</div>
+    <div class="term-desc">CPU 的記憶體控制器用多個 AND 閘組合來判斷某個記憶體地址是否屬於特定的記憶體區段。</div>
+  </div>
+</div>
+
+<div class="callout warning">
+  <span class="callout-icon"></span>
+  <p>常見混淆：布林代數裡 A+B 不是「加法」，A·B 也不是「乘法」——它們是邏輯 OR 和邏輯 AND。雖然和普通代數有相似的性質，但 <strong>1+1=1</strong>（OR：真 OR 真 = 真），不是 2！在布林代數的世界裡，「1+1=1」是完全正確的。</p>
+</div>
+  `,
+  quizzes: [
+    {
+      q: '2 輸入 AND 閘中，哪一種輸入組合會讓輸出為 1？',
+      opts: ['A. A=0, B=0', 'B. A=1, B=0', 'C. A=0, B=1', 'D. A=1, B=1'],
+      ans: 3,
+      explain: 'AND 閘的規則是「全部輸入都是 1，輸出才是 1」。只有 D 選項 A=1 且 B=1 同時成立，輸出才為 1。其餘三種組合只要有任何一個輸入是 0，輸出就是 0。'
+    },
+    {
+      q: '在程式設計中，用 AND 運算搭配遮罩 0x0F（二進位 00001111）對數值做 AND，其效果是？',
+      opts: ['A. 保留高 4 位元，清除低 4 位元', 'B. 保留低 4 位元，清除高 4 位元', 'C. 將所有位元全部設為 1', 'D. 將所有位元全部設為 0'],
+      ans: 1,
+      explain: '遮罩 0x0F = 00001111，對任何數做 AND：高 4 位與 0 做 AND 結果為 0（清除）；低 4 位與 1 做 AND 結果不變（保留）。答案是 B。這正是位元遮罩的核心應用：用 AND + 特定遮罩來「抽取」或「清除」特定位元群組。'
+    },
+    {
+      q: '3 輸入 AND 閘（Y = A·B·C）共有幾種輸入組合會讓輸出為 0？',
+      opts: ['A. 3 種', 'B. 5 種', 'C. 7 種', 'D. 8 種'],
+      ans: 2,
+      explain: '3 個輸入共有 2³ = 8 種組合。AND 閘只有「全 1」（A=B=C=1）這唯一一種情況輸出為 1，其餘 8-1 = 7 種組合輸出均為 0。答案是 C。'
+    },
+    {
+      q: '關於 CMOS AND 閘的實作，下列何者正確？',
+      opts: ['A. 可以直接用 2 個電晶體實作 AND 閘', 'B. CMOS AND 閘 = NAND 閘串接 NOT 閘，共需 6 個電晶體', 'C. CMOS AND 閘比 NAND 閘更節省電晶體', 'D. AND 閘和 NAND 閘需要相同數量的電晶體'],
+      ans: 1,
+      explain: 'B 是正確的。CMOS 技術中 NAND 閘需要 4 個電晶體，NOT 閘需要 2 個，串接後得到 AND 閘共需 6 個電晶體。NAND 閘（4 個）反而比 AND 閘（6 個）更省電晶體，這也是為什麼實際晶片設計通常以 NAND 為基本單元。'
+    },
+    {
+      q: '布林代數式 A · 0 = ？',
+      opts: ['A. A', 'B. 1', 'C. 0', 'D. A\'（A 的補數）'],
+      ans: 2,
+      explain: '答案是 C。根據 AND 的「消去律」：任何值與 0 做 AND，結果都是 0。這類似普通代數的乘以 0——不管 A 是 0 還是 1，只要有一個輸入為 0，AND 輸出必為 0。這條定理在簡化邏輯式時非常有用。'
+    }
+  ]
+},
+
+// ──────────────────────────────
+// 第 6 回
+// ──────────────────────────────
+{
+  id: 6,
+  title: 'OR 閘：「任一滿足」就給通過',
+  tagline: '並聯開關的邏輯本質，加法器與比較器的基石',
+  tags: ['OR 閘', '邏輯加法', '真值表', '並聯電路'],
+  content: `
+<h2>一、OR 閘——「有一個就夠了」</h2>
+<p>AND 閘要求所有輸入都是 1 才輸出 1，而 <strong>OR 閘</strong>則寬鬆得多：只要<strong>至少有一個輸入是 1</strong>，輸出就是 1。只有當所有輸入都是 0，OR 閘的輸出才是 0。</p>
+<p>OR 閘的名字來自英文邏輯詞「OR（或）」。「持有學生證 OR 老人證 OR 殘障手冊，可享優惠票價」——這句話就是一個 3 輸入 OR 閘的直白描述：滿足其中任何一個條件，就能通過。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>AND 閘像<strong>串聯電路</strong>（所有開關都要開，燈才亮），OR 閘則像<strong>並聯電路</strong>（任一開關開，燈就亮）。想像你家有三個房間的電燈開關都接到同一盞走廊燈——只要任何一個開關打開，走廊燈就亮了。這正是 OR 閘的物理直覺。</p>
+</div>
+
+<h2>二、OR 閘的真值表</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>輸入 A</th><th>輸入 B</th><th>輸出 Y = A + B</th><th>說明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td>兩者皆假 → 假（唯一輸出 0 的情況）</td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td>B 為真 → 真</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td>A 為真 → 真</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td>兩者皆真 → 真</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>記憶訣竅：OR 閘的輸出只有「全 0 才輸出 0」，其餘三種情況（含有任何 1）都輸出 1。它和 AND 閘恰好「互為鏡像」：AND 是「全 1 才 1，其餘皆 0」；OR 是「全 0 才 0，其餘皆 1」。這個對稱關係後面學德摩根定理時會非常重要。</p>
+</div>
+
+<h2>三、OR 閘的電路符號</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <!-- input wires -->
+    <line x1="60" y1="70" x2="152" y2="70" stroke="#2471a3" stroke-width="2"/>
+    <line x1="60" y1="110" x2="152" y2="110" stroke="#2471a3" stroke-width="2"/>
+    <text x="30" y="75" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="30" y="115" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">B</text>
+    <!-- OR gate body: curved shape -->
+    <path d="M150,55 Q165,90 150,125 Q195,125 225,90 Q195,55 150,55 Z" fill="#fef9e7" stroke="#b7950b" stroke-width="2.5"/>
+    <!-- concave curve on input side -->
+    <path d="M150,55 Q162,90 150,125" fill="none" stroke="#b7950b" stroke-width="2.5"/>
+    <!-- output wire -->
+    <line x1="225" y1="90" x2="310" y2="90" stroke="#c0392b" stroke-width="2"/>
+    <text x="318" y="95" font-size="14" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Y</text>
+    <!-- label -->
+    <text x="188" y="95" text-anchor="middle" font-size="12" fill="#b7950b" font-family="sans-serif" font-weight="600">OR</text>
+    <!-- truth table -->
+    <rect x="370" y="45" width="110" height="100" rx="6" fill="#f5f4ef" stroke="#d5d3ca" stroke-width="1"/>
+    <text x="425" y="62" text-anchor="middle" font-size="10" fill="#8888aa" font-family="sans-serif">真值表</text>
+    <text x="390" y="78" font-size="11" fill="#8888aa" font-family="JetBrains Mono">A  B  Y</text>
+    <text x="390" y="93" font-size="11" fill="#2471a3" font-family="JetBrains Mono">0  0  0</text>
+    <text x="390" y="107" font-size="11" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">0  1  1</text>
+    <text x="390" y="121" font-size="11" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">1  0  1</text>
+    <text x="390" y="135" font-size="11" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">1  1  1</text>
+  </svg>
+  <figcaption>圖 6-1　OR 閘電路符號（弧形外框）與真值表。只要有任何一個輸入為 1，輸出 Y = 1。</figcaption>
+</div>
+
+<h2>四、OR 閘的布林代數表示</h2>
+<div class="code-block"><code><span class="c">// OR 運算的各種符號表示</span>
+
+數學符號：  Y = A + B   （加號，類比加法）
+集合論：    Y = A ∪ B   （聯集）
+程式語言：  Y = A || B  （C / JavaScript 邏輯 OR）
+            Y = A or B  （Python）
+            Y = A | B   （位元 OR）
+硬體描述：  Y = A OR B  （VHDL / Verilog）
+
+<span class="c">// 注意！布林 OR 的特殊「加法」：</span>
+0 + 0 = <span class="bit-0">0</span>
+0 + 1 = <span class="bit-1">1</span>
+1 + 0 = <span class="bit-1">1</span>
+1 + 1 = <span class="bit-1">1</span>   ← 不是 2！布林 1+1=1</code></div>
+
+<div class="callout def">
+  <span class="callout-icon"></span>
+  <p><strong>包含性 OR（Inclusive OR）vs 排除性 OR（Exclusive OR）：</strong>日常語言的「或」有時是「兩者擇其一但不能都選」（排除性），但邏輯閘的 OR 是<strong>包含性 OR</strong>——A 和 B 都是 1 時，輸出也是 1（兩者都符合也沒問題）。「排除性 OR」則是下一回要學的 XOR 閘。</p>
+</div>
+
+<h2>五、AND 與 OR 的對稱性——德摩根定理預覽</h2>
+<p>AND 和 OR 之間存在一個深刻的對稱關係，這就是著名的<strong>德摩根定理（De Morgan's Theorem）</strong>：</p>
+<div class="code-block"><code><span class="c">// 德摩根定理（預覽）</span>
+
+定理一：<span class="n">NOT(A AND B)</span> = <span class="v">(NOT A) OR (NOT B)</span>
+          ̄̄̄̄̄           
+        (AB)' = A' + B'
+
+定理二：<span class="n">NOT(A OR B)</span>  = <span class="v">(NOT A) AND (NOT B)</span>
+        (A+B)' = A' · B'
+
+白話翻譯：
+  「A 和 B 都不成立」= 「A 不成立 或 B 不成立」  ← 定理一
+  「A 或 B 都不成立」= 「A 不成立 且 B 不成立」  ← 定理二</code></div>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>德摩根定理在生活中很直覺。「今天不會又下雨又刮風（NOT(雨 AND 風)）」等同於說「今天不下雨，或者不刮風（NOT雨 OR NOT風）」——任一個不成立，兩件事就不會同時發生。這個定理讓工程師可以用 NAND 閘組合出 OR 的功能，是晶片設計的核心技巧之一。</p>
+</div>
+
+<h2>六、OR 閘的 CMOS 實作</h2>
+<p>和 AND 閘類似，CMOS 技術中 OR 閘也不是最原始的基本元件。它由 <strong>NOR 閘 + NOT 閘</strong> 串接得到（共 6 個電晶體）。</p>
+
+<div class="diagram">
+  <svg viewBox="0 0 500 130" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <!-- signal flow diagram -->
+    <rect x="40" y="35" width="130" height="60" rx="8" fill="#fef9e7" stroke="#b7950b" stroke-width="1.5"/>
+    <text x="105" y="66" text-anchor="middle" font-size="13" fill="#b7950b" font-family="sans-serif" font-weight="600">NOR 閘</text>
+    <text x="105" y="81" text-anchor="middle" font-size="10" fill="#8888aa" font-family="sans-serif">4 電晶體</text>
+    <line x1="0" y1="55" x2="40" y2="55" stroke="#1a1a2e" stroke-width="1.5"/>
+    <line x1="0" y1="75" x2="40" y2="75" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="-14" y="59" font-size="12" fill="#2471a3" font-family="JetBrains Mono">A</text>
+    <text x="-14" y="79" font-size="12" fill="#2471a3" font-family="JetBrains Mono">B</text>
+    <!-- NOR output bubble -->
+    <line x1="170" y1="65" x2="195" y2="65" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="201" cy="65" r="6" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>
+    <line x1="207" y1="65" x2="240" y2="65" stroke="#c0392b" stroke-width="1.5"/>
+    <!-- NOT block -->
+    <rect x="240" y="40" width="100" height="50" rx="8" fill="#eafaf1" stroke="#1e8449" stroke-width="1.5"/>
+    <text x="290" y="66" text-anchor="middle" font-size="13" fill="#1e8449" font-family="sans-serif" font-weight="600">NOT 閘</text>
+    <text x="290" y="81" text-anchor="middle" font-size="10" fill="#8888aa" font-family="sans-serif">2 電晶體</text>
+    <!-- output -->
+    <line x1="340" y1="65" x2="420" y2="65" stroke="#c0392b" stroke-width="2"/>
+    <text x="428" y="70" font-size="13" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Y=A+B</text>
+    <text x="230" y="118" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">共需 6 個 CMOS 電晶體</text>
+  </svg>
+  <figcaption>圖 6-2　CMOS OR 閘：NOR 閘（4 電晶體）+ NOT 閘（2 電晶體）串接。</figcaption>
+</div>
+
+<h2>七、AND 閘與 OR 閘的完整比較</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>特性</th><th>AND 閘</th><th>OR 閘</th></tr></thead>
+  <tbody>
+    <tr><td>符號</td><td>A · B 或 AB</td><td>A + B</td></tr>
+    <tr><td>輸出為 1 的條件</td><td>所有輸入都是 1</td><td>至少一個輸入是 1</td></tr>
+    <tr><td>輸出為 0 的條件</td><td>任何輸入為 0</td><td>所有輸入都是 0</td></tr>
+    <tr><td>電路類比</td><td>串聯電路</td><td>並聯電路</td></tr>
+    <tr><td>程式運算子</td><td>&& 或 &</td><td>|| 或 |</td></tr>
+    <tr><td>德摩根對應</td><td>NOT AND = NOR（加氣泡）</td><td>NOT OR = NAND（加氣泡）</td></tr>
+    <tr><td>CMOS 電晶體數</td><td>6 個（NAND+NOT）</td><td>6 個（NOR+NOT）</td></tr>
+    <tr><td>恆等式</td><td>A · 1 = A；A · 0 = 0</td><td>A + 0 = A；A + 1 = 1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>學完 AND 和 OR，你已經掌握了兩個「互補」的基本邏輯運算。記住這個對稱：AND 是嚴格的守門員（全員到齊才開門），OR 是寬鬆的守門員（來一個就開門）。接下來學 NAND 和 NOR，你會發現它們只是在出口加了一個 NOT 氣泡，卻因此成為了整個數位電路的真正基石。</p>
+</div>
+  `,
+  quizzes: [
+    {
+      q: '2 輸入 OR 閘中，哪一種輸入組合會讓輸出為 0？',
+      opts: ['A. A=0, B=1', 'B. A=1, B=0', 'C. A=0, B=0', 'D. A=1, B=1'],
+      ans: 2,
+      explain: 'OR 閘的規則是「至少有一個 1，輸出就是 1；全部為 0，輸出才是 0」。只有 C 選項 A=0 且 B=0，所有輸入都是 0，輸出才為 0。其餘三種只要有任何一個輸入是 1，輸出就是 1。'
+    },
+    {
+      q: '布林代數式 A + 1 = ？',
+      opts: ['A. A', 'B. 0', 'C. A\'', 'D. 1'],
+      ans: 3,
+      explain: 'D 是正確答案。根據 OR 的「消去律」：任何值與 1 做 OR，結果都是 1。不論 A 是 0 還是 1，只要有一個輸入為 1，OR 輸出必為 1。類比：在集合論中，任何集合與「全集」取聯集，結果還是全集。'
+    },
+    {
+      q: '根據德摩根定理，(A + B)\' 等於？',
+      opts: ['A. A\' + B\'', 'B. A\' · B\'', 'C. A · B', 'D. A + B'],
+      ans: 1,
+      explain: '德摩根定理第二條：NOT(A OR B) = (NOT A) AND (NOT B)，即 (A+B)\' = A\'·B\'。答案是 B。白話說：「A 或 B 兩者都不成立」等同於「A 不成立 且 B 不成立」——兩種說法描述的是同一件事。'
+    },
+    {
+      q: '下列哪個應用最適合用 OR 閘實作？',
+      opts: ['A. 子網路遮罩計算（保留特定位元）', 'B. 任何一個感測器觸發時發出警報', 'C. 所有條件同時成立才啟動系統', 'D. 翻轉一個控制訊號的值'],
+      ans: 1,
+      explain: '答案是 B。「任何一個感測器觸發就發出警報」完美符合 OR 邏輯：只要有任何一個輸入為 1（觸發），輸出就是 1（警報）。A 是 AND 遮罩的應用；C 是 AND 閘的典型應用；D 是 NOT 閘。'
+    },
+    {
+      q: '用位元 OR 運算（|）可以用來「設定」特定位元，例如 0b10100000 | 0b00001111 的結果是？',
+      opts: ['A. 0b10100000', 'B. 0b00001111', 'C. 0b10101111', 'D. 0b00000000'],
+      ans: 2,
+      explain: '對每個位元做 OR：10100000 | 00001111。高 4 位：1010 | 0000 = 1010；低 4 位：0000 | 1111 = 1111。結果：10101111 = 0b10101111。答案是 C。OR 遮罩的作用是「強制設定特定位元為 1」，而不影響其他位元——這和 AND 遮罩（用來清除位元）相輔相成。'
+    }
+  ]
+},
+
+
+// ──────────────────────────────
+// 第 7 回
+// ──────────────────────────────
+{
+  id: 7,
+  title: 'NAND 閘：萬能積木的秘密',
+  tagline: '為什麼整個數位世界可以只用一種閘建造？',
+  tags: ['NAND', '功能完備集', '通用邏輯閘', 'CMOS'],
+  content: `
+<h2>一、NAND 閘是什麼？</h2>
+<p><strong>NAND 閘</strong>的名字是 <em>NOT-AND</em> 的縮寫——它就是一個 AND 閘後面接了一個 NOT 閘。輸出是 AND 結果的反相：AND 輸出 1，NAND 就輸出 0；AND 輸出 0，NAND 就輸出 1。</p>
+<p>乍看之下，NAND 不過是 AND 的小變體，沒什麼特別。但它藏著一個驚天大秘密：<strong>用 NAND 閘一種元件，就可以建造出所有其他邏輯閘</strong>。這個性質在數學上稱為「功能完備性（Functional Completeness）」，讓 NAND 成為整個數位電路世界的「樂高基礎積木」。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>想像你在玩積木，規則是只能使用同一種形狀的積木。用這一種積木，你能拼出所有其他形狀嗎？NAND 閘就是這樣一塊神奇積木——它不是最直觀的，但它是最「原子化」的。事實上，現代 CPU 裡數十億個邏輯閘，從硬體角度看，本質上都是 NAND 閘的各種組合。</p>
+</div>
+
+<h2>二、NAND 閘的真值表</h2>
+<p>把 AND 的輸出全部反相，就得到 NAND 的真值表：</p>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>A</th><th>B</th><th>AND (A·B)</th><th>NAND 輸出 Y = (A·B)′</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>記憶訣竅：NAND 是「<strong>只有全 1 才輸出 0</strong>，其餘皆輸出 1」——和 AND 完全相反。若說 AND 是嚴苛的守門員（全員到齊才開門），NAND 就是反過來的守門員（全員到齊反而關門！）</p>
+</div>
+
+<h2>三、NAND 閘的電路符號</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <line x1="55" y1="70" x2="155" y2="70" stroke="#2471a3" stroke-width="2"/>
+    <line x1="55" y1="110" x2="155" y2="110" stroke="#2471a3" stroke-width="2"/>
+    <text x="25" y="75" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="25" y="115" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">B</text>
+    <path d="M155,55 L155,125 L190,125 Q235,125 235,90 Q235,55 190,55 Z" fill="#eaf4fb" stroke="#2471a3" stroke-width="2"/>
+    <circle cx="243" cy="90" r="8" fill="#fff" stroke="#c0392b" stroke-width="2.5"/>
+    <line x1="251" y1="90" x2="330" y2="90" stroke="#c0392b" stroke-width="2"/>
+    <text x="338" y="95" font-size="14" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Y</text>
+    <text x="190" y="95" text-anchor="middle" font-size="12" fill="#2471a3" font-family="sans-serif" font-weight="600">NAND</text>
+    <text x="243" y="125" text-anchor="middle" font-size="10" fill="#c0392b" font-family="sans-serif">氣泡 = NOT</text>
+    <rect x="365" y="45" width="115" height="100" rx="6" fill="#f5f4ef" stroke="#d5d3ca"/>
+    <text x="422" y="62" text-anchor="middle" font-size="10" fill="#8888aa" font-family="sans-serif">真值表</text>
+    <text x="382" y="78" font-size="11" fill="#8888aa" font-family="JetBrains Mono">A  B   Y</text>
+    <text x="382" y="93" font-size="11" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">0  0   1</text>
+    <text x="382" y="107" font-size="11" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">0  1   1</text>
+    <text x="382" y="121" font-size="11" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">1  0   1</text>
+    <text x="382" y="135" font-size="11" fill="#2471a3" font-family="JetBrains Mono">1  1   0</text>
+  </svg>
+  <figcaption>圖 7-1　NAND 閘符號：AND 形狀加上輸出端的「氣泡（bubble）」代表反相。</figcaption>
+</div>
+
+<h2>四、NAND 的 CMOS 優勢——為什麼晶片愛用 NAND？</h2>
+<p>在 CMOS 電路中，NAND 閘只需要 <strong>4 個電晶體</strong>，而 AND 閘需要 6 個。這是因為 CMOS 天然能製造「先 AND 後反相」的結構，直接得到 NAND，再額外加 NOT 才能得到 AND。</p>
+<div class="code-block"><code><span class="c">// CMOS 電晶體數量比較</span>
+
+NOT  閘 ：  2 個電晶體  （最少）
+NAND 閘 ：  4 個電晶體  ← 最省、最常用
+NOR  閘 ：  4 個電晶體
+AND  閘 ：  6 個（NAND + NOT）
+OR   閘 ：  6 個（NOR  + NOT）
+
+<span class="c">// 結論：NAND 和 NOR 是 CMOS 最「原生」的邏輯閘</span></code></div>
+
+<h2>五、NAND 的功能完備性——用 NAND 建造一切</h2>
+<div class="code-block"><code><span class="c">// 用 NAND 建造其他閘</span>
+
+<span class="n">NOT A</span>  =  NAND(A, A)
+<span class="c">     把兩個輸入接在一起：(A·A)' = A'</span>
+
+<span class="n">A AND B</span>  =  NAND( NAND(A,B), NAND(A,B) )
+<span class="c">         = NOT( NAND(A,B) )</span>
+
+<span class="n">A OR B</span>  =  NAND( NAND(A,A), NAND(B,B) )
+<span class="c">         = NAND( NOT A, NOT B )
+         = (A'·B')' = A+B   ← 德摩根定理！</span></code></div>
+
+<div class="diagram">
+  <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <text x="250" y="20" text-anchor="middle" font-size="13" fill="#1a1a2e" font-family="sans-serif" font-weight="600">用 NAND 建造 NOT 閘</text>
+    <line x1="40" y1="75" x2="100" y2="75" stroke="#2471a3" stroke-width="2"/>
+    <line x1="40" y1="75" x2="40" y2="115" stroke="#2471a3" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="40" y1="115" x2="100" y2="115" stroke="#2471a3" stroke-width="2"/>
+    <text x="15" y="100" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <path d="M100,58 L100,132 L135,132 Q180,132 180,95 Q180,58 135,58 Z" fill="#eaf4fb" stroke="#2471a3" stroke-width="2"/>
+    <circle cx="188" cy="95" r="8" fill="#fff" stroke="#c0392b" stroke-width="2.5"/>
+    <text x="138" y="100" text-anchor="middle" font-size="11" fill="#2471a3" font-family="sans-serif" font-weight="600">NAND</text>
+    <line x1="196" y1="95" x2="290" y2="95" stroke="#c0392b" stroke-width="2"/>
+    <text x="298" y="100" font-size="14" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">A′</text>
+    <text x="60" y="155" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">兩輸入短接</text>
+    <text x="390" y="90" text-anchor="middle" font-size="13" fill="#1e8449" font-family="JetBrains Mono">A NAND A</text>
+    <text x="390" y="108" text-anchor="middle" font-size="13" fill="#1e8449" font-family="JetBrains Mono">= (A·A)′</text>
+    <text x="390" y="126" text-anchor="middle" font-size="13" fill="#c0392b" font-family="JetBrains Mono" font-weight="700">= A′ ✓</text>
+  </svg>
+  <figcaption>圖 7-2　NAND 兩輸入短接即得 NOT 閘。</figcaption>
+</div>
+
+<h2>六、NAND 在現實世界的地位</h2>
+<div class="term-grid">
+  <div class="term-card">
+    <div class="term-en">NAND Flash</div>
+    <div class="term-zh">NAND 快閃記憶體</div>
+    <div class="term-desc">SSD、USB 隨身碟、手機儲存都用 NAND Flash。名稱來自 NAND 閘結構——儲存單元以 NAND 陣列排列，密度高、成本低。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Standard Cell Library</div>
+    <div class="term-zh">標準元件庫</div>
+    <div class="term-desc">晶片設計工具（如 Synopsys）的標準元件庫以 NAND 和 NOR 為核心單元，自動把邏輯式轉換為最少 NAND/NOR 的組合。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Functional Completeness</div>
+    <div class="term-zh">功能完備性</div>
+    <div class="term-desc">數學性質：{NAND} 和 {NOR} 各自都是功能完備集——只需一種閘就能建構任意邏輯函數。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Universal Gate</div>
+    <div class="term-zh">通用邏輯閘</div>
+    <div class="term-desc">NAND 和 NOR 都稱為「通用閘」。AND、OR、NOT 單獨都不具備這個性質（需要組合使用）。</div>
+  </div>
+</div>
+
+<div class="callout warning">
+  <span class="callout-icon"></span>
+  <p>常見誤解：「功能完備」不等於「最有效率」。用 NAND 建造複雜電路有時比直接用 AND/OR 需要更多閘。功能完備性的意義在於<strong>理論可行性</strong>與製程一致性，實際設計由工具自動最佳化兼顧速度、面積與功耗。</p>
+</div>
+  `,
+  quizzes: [
+    {
+      q: 'NAND 閘的輸出為 0 的條件是？',
+      opts: ['A. 所有輸入都是 0', 'B. 任意一個輸入是 0', 'C. 所有輸入都是 1', 'D. 任意一個輸入是 1'],
+      ans: 2,
+      explain: 'NAND = NOT AND。AND 只有全 1 時輸出 1，所以 NAND 只有全 1 時輸出 0（反相）。答案是 C。其餘含有 0 的輸入，AND 輸出 0，NAND 反相後輸出 1。'
+    },
+    {
+      q: '要用 NAND 閘實作 NOT A，應該如何接線？',
+      opts: ['A. 只接一個輸入，另一個接地（0）', 'B. 只接一個輸入，另一個接高電位（1）', 'C. 兩個輸入都接 A（短接）', 'D. 需要兩個 NAND 閘串接'],
+      ans: 2,
+      explain: '答案是 C。兩個輸入同時接 A：Y = NAND(A,A) = (A·A)′ = A′。只需一個 NAND 閘、兩輸入短接，即可得到 NOT。'
+    },
+    {
+      q: '為什麼現代晶片製程偏好以 NAND 閘為基本單元？',
+      opts: ['A. NAND 閘的邏輯最直觀，工程師最容易理解', 'B. NAND 閘在 CMOS 中只需 4 個電晶體，比 AND 閘（6 個）更省', 'C. NAND 閘的運算速度比所有其他閘都快', 'D. NAND 閘是唯一可以做成積體電路的邏輯閘'],
+      ans: 1,
+      explain: 'B 是正確的。CMOS 技術中 NAND 閘天然只需 4 個電晶體，比 AND 閘（6 個）更省。在有數十億個閘的晶片上，每個閘省 2 個電晶體的差距極為可觀。'
+    },
+    {
+      q: '用 NAND 閘建造 OR 閘，需要幾個 NAND 閘？',
+      opts: ['A. 1 個', 'B. 2 個', 'C. 3 個', 'D. 4 個'],
+      ans: 2,
+      explain: '需要 3 個 NAND 閘。公式：A OR B = NAND(NAND(A,A), NAND(B,B))。步驟：① NAND(A,A) 得 A′；② NAND(B,B) 得 B′；③ NAND(A′,B′) = (A′·B′)′ = A+B（德摩根）。答案是 C。'
+    },
+    {
+      q: '「功能完備集（Functionally Complete Set）」的正確定義是？',
+      opts: ['A. 包含 AND、OR、NOT 三種閘的集合', 'B. 能用來實作任何布林函數的邏輯閘集合', 'C. 在 CMOS 製程中最省電的閘的組合', 'D. 同時具有通用性和最高速度的閘集合'],
+      ans: 1,
+      explain: '答案是 B。功能完備集的定義：該集合中的閘可以組合出任意布林函數。{NAND}、{NOR} 都是功能完備集；單獨的 {AND} 或 {OR} 則不是（無法實作 NOT）。'
+    }
+  ]
+},
+
+// ──────────────────────────────
+// 第 8 回
+// ──────────────────────────────
+{
+  id: 8,
+  title: 'NOR 閘：靜默才允許的閘門',
+  tagline: 'NAND 的鏡像孿生，另一個通用邏輯閘',
+  tags: ['NOR', 'OR 反相', '功能完備', 'SR Latch 預告'],
+  content: `
+<h2>一、NOR 閘——沉默才是金</h2>
+<p><strong>NOR 閘</strong>是 <em>NOT-OR</em> 的縮寫，就是 OR 閘後面接了一個 NOT 閘。只有當<strong>所有輸入都是 0</strong>（完全沉默），輸出才是 1；只要有任何一個輸入是 1，輸出就是 0。</p>
+<p>NOR 閘是 NAND 閘的「孿生兄弟」，也具有功能完備性——單靠 NOR 閘同樣可以建構所有邏輯電路。兩者的關係，正如 AND 和 OR 的對稱關係一樣完美。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>想像一個噪音偵測系統：只有當所有麥克風都沒有偵測到聲音（全部輸入為 0），系統才判定「環境安靜（輸出 1）」。只要任何一個麥克風偵測到聲音，系統立刻判定「不安靜（輸出 0）」。NOR 閘是一個「確認完全靜默」的閘門。</p>
+</div>
+
+<h2>二、NOR 閘的真值表</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>A</th><th>B</th><th>OR (A+B)</th><th>NOR 輸出 Y = (A+B)′</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>記憶訣竅：NOR 是「<strong>只有全 0 才輸出 1</strong>，其餘皆輸出 0」——和 OR 完全相反。四種基本閘的對稱：AND（全 1 才 1）→ NAND（全 1 才 0）→ OR（全 0 才 0）→ NOR（全 0 才 1）。</p>
+</div>
+
+<h2>三、NOR 閘的電路符號</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <line x1="55" y1="70" x2="147" y2="70" stroke="#2471a3" stroke-width="2"/>
+    <line x1="55" y1="110" x2="147" y2="110" stroke="#2471a3" stroke-width="2"/>
+    <text x="25" y="75" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="25" y="115" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">B</text>
+    <path d="M147,55 Q162,90 147,125 Q192,125 222,90 Q192,55 147,55 Z" fill="#fef9e7" stroke="#b7950b" stroke-width="2"/>
+    <circle cx="230" cy="90" r="8" fill="#fff" stroke="#c0392b" stroke-width="2.5"/>
+    <line x1="238" y1="90" x2="315" y2="90" stroke="#c0392b" stroke-width="2"/>
+    <text x="323" y="95" font-size="14" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Y</text>
+    <text x="183" y="95" text-anchor="middle" font-size="12" fill="#b7950b" font-family="sans-serif" font-weight="600">NOR</text>
+    <text x="230" y="120" text-anchor="middle" font-size="10" fill="#c0392b" font-family="sans-serif">氣泡 = NOT</text>
+    <rect x="365" y="45" width="115" height="100" rx="6" fill="#f5f4ef" stroke="#d5d3ca"/>
+    <text x="422" y="62" text-anchor="middle" font-size="10" fill="#8888aa" font-family="sans-serif">真值表</text>
+    <text x="382" y="78" font-size="11" fill="#8888aa" font-family="JetBrains Mono">A  B   Y</text>
+    <text x="382" y="93" font-size="11" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">0  0   1</text>
+    <text x="382" y="107" font-size="11" fill="#2471a3" font-family="JetBrains Mono">0  1   0</text>
+    <text x="382" y="121" font-size="11" fill="#2471a3" font-family="JetBrains Mono">1  0   0</text>
+    <text x="382" y="135" font-size="11" fill="#2471a3" font-family="JetBrains Mono">1  1   0</text>
+  </svg>
+  <figcaption>圖 8-1　NOR 閘符號：OR 形狀加輸出端氣泡。只有全 0 輸入才得到輸出 1。</figcaption>
+</div>
+
+<h2>四、用 NOR 建造一切——NOR 的功能完備性</h2>
+<div class="code-block"><code><span class="c">// 用 NOR 閘建造其他閘</span>
+
+<span class="n">NOT A</span>  =  NOR(A, A)
+<span class="c">     兩輸入短接：(A+A)' = A'</span>
+
+<span class="n">A OR B</span>  =  NOR( NOR(A,B), NOR(A,B) )
+<span class="c">         = NOT( NOR(A,B) )</span>
+
+<span class="n">A AND B</span>  =  NOR( NOR(A,A), NOR(B,B) )
+<span class="c">         = NOR( NOT A, NOT B )
+         = (A'+B')' = A·B   ← 德摩根定理！</span></code></div>
+
+<h2>五、NAND 與 NOR 完整對稱比較</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>特性</th><th>NAND 閘</th><th>NOR 閘</th></tr></thead>
+  <tbody>
+    <tr><td>全名</td><td>NOT-AND</td><td>NOT-OR</td></tr>
+    <tr><td>布林式</td><td>Y = (A·B)′</td><td>Y = (A+B)′</td></tr>
+    <tr><td>輸出 0 的條件</td><td>所有輸入都是 1</td><td>任意輸入為 1</td></tr>
+    <tr><td>輸出 1 的條件</td><td>任意輸入為 0</td><td>所有輸入都是 0</td></tr>
+    <tr><td>CMOS 電晶體</td><td>4 個</td><td>4 個</td></tr>
+    <tr><td>通用閘？</td><td>✓ 是</td><td>✓ 是</td></tr>
+    <tr><td>短接兩輸入</td><td>得到 NOT</td><td>得到 NOT</td></tr>
+    <tr><td>知名應用</td><td>NAND Flash 儲存</td><td>SR Latch 記憶電路</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>六、NOR 閘的招牌應用：SR Latch（預告）</h2>
+<p>NOR 閘有一個獨特應用：<strong>SR Latch（Set-Reset 閂鎖器）</strong>。把兩個 NOR 閘的輸出交叉回授到對方的輸入，就創造出一個能「記憶」狀態的電路——這是電腦記憶體的最原始形式！</p>
+
+<div class="diagram">
+  <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <text x="250" y="22" text-anchor="middle" font-size="13" fill="#1a1a2e" font-family="sans-serif" font-weight="600">SR Latch（NOR 閘交叉回授）預覽</text>
+    <path d="M120,45 Q135,75 120,105 Q160,105 188,75 Q160,45 120,45 Z" fill="#fef9e7" stroke="#b7950b" stroke-width="2"/>
+    <circle cx="196" cy="75" r="7" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+    <text x="155" y="79" text-anchor="middle" font-size="11" fill="#b7950b" font-family="sans-serif" font-weight="600">NOR₁</text>
+    <path d="M120,120 Q135,150 120,180 Q160,180 188,150 Q160,120 120,120 Z" fill="#fef9e7" stroke="#b7950b" stroke-width="2"/>
+    <circle cx="196" cy="150" r="7" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+    <text x="155" y="154" text-anchor="middle" font-size="11" fill="#b7950b" font-family="sans-serif" font-weight="600">NOR₂</text>
+    <line x1="50" y1="58" x2="120" y2="58" stroke="#2471a3" stroke-width="2"/>
+    <text x="20" y="63" font-size="13" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">S</text>
+    <line x1="50" y1="133" x2="120" y2="133" stroke="#2471a3" stroke-width="2"/>
+    <text x="20" y="138" font-size="13" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">R</text>
+    <line x1="203" y1="75" x2="290" y2="75" stroke="#c0392b" stroke-width="2"/>
+    <text x="296" y="80" font-size="13" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Q</text>
+    <line x1="203" y1="150" x2="290" y2="150" stroke="#c0392b" stroke-width="2"/>
+    <text x="296" y="155" font-size="13" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Q′</text>
+    <line x1="260" y1="75" x2="260" y2="92" stroke="#1e8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="260" y1="92" x2="100" y2="92" stroke="#1e8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="100" y1="92" x2="100" y2="145" stroke="#1e8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="100" y1="145" x2="120" y2="145" stroke="#1e8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="260" y1="150" x2="260" y2="112" stroke="#1e8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="260" y1="112" x2="100" y2="112" stroke="#1e8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="100" y1="112" x2="100" y2="70" stroke="#1e8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="100" y1="70" x2="120" y2="70" stroke="#1e8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="340" y="115" text-anchor="middle" font-size="11" fill="#1e8449" font-family="sans-serif">交叉回授線</text>
+  </svg>
+  <figcaption>圖 8-2　SR Latch 預覽：兩個 NOR 閘輸出互相回授，形成能「記憶」的電路。詳細分析見第 17 回。</figcaption>
+</div>
+
+<h2>七、四大基本閘完整回顧</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>閘名</th><th>符號</th><th>輸出 1 條件</th><th>輸出 0 條件</th><th>通用閘</th></tr></thead>
+  <tbody>
+    <tr><td>AND</td><td>A · B</td><td>全部輸入為 1</td><td>任意輸入為 0</td><td>否</td></tr>
+    <tr><td>OR</td><td>A + B</td><td>任意輸入為 1</td><td>全部輸入為 0</td><td>否</td></tr>
+    <tr><td>NOT</td><td>A′</td><td>輸入為 0</td><td>輸入為 1</td><td>否</td></tr>
+    <tr><td>NAND</td><td>(A·B)′</td><td>任意輸入為 0</td><td>全部輸入為 1</td><td>✓</td></tr>
+    <tr><td>NOR</td><td>(A+B)′</td><td>全部輸入為 0</td><td>任意輸入為 1</td><td>✓</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>學完五種閘（AND、OR、NOT、NAND、NOR），下一回的 XOR 和 XNOR 是最後兩種基本閘。學完就擁有完整的邏輯閘工具箱，之後所有的加法器、記憶體、CPU 全部由這幾種積木搭建。</p>
+</div>
+  `,
+  quizzes: [
+    {
+      q: 'NOR 閘輸出為 1 的條件是？',
+      opts: ['A. 所有輸入都是 1', 'B. 任意一個輸入是 1', 'C. 所有輸入都是 0', 'D. 任意一個輸入是 0'],
+      ans: 2,
+      explain: 'NOR = NOT OR。OR 只有全 0 時輸出 0，反相後 NOR 在全 0 時輸出 1。答案是 C：只有所有輸入都是 0，NOR 才輸出 1；只要任何一個輸入為 1，NOR 輸出就是 0。'
+    },
+    {
+      q: '用 NOR 閘實作 NOT A，應該怎麼接？',
+      opts: ['A. 一個輸入接 A，另一個接 0', 'B. 一個輸入接 A，另一個接 1', 'C. 兩個輸入都接 A（短接）', 'D. 需要兩個 NOR 閘'],
+      ans: 2,
+      explain: '答案是 C。NOR(A,A) = (A+A)′ = A′。兩輸入短接，與 NAND 的做法完全類似。這是 NOR 和 NAND 的完美對稱之一。'
+    },
+    {
+      q: '關於用 NOR 閘建造 AND 閘，下列何者正確？',
+      opts: [
+        'A. AND(A,B) = NOR(NOR(A,B), NOR(A,B))',
+        'B. AND(A,B) = NOR(NOR(A,A), NOR(B,B))',
+        'C. AND(A,B) = NOR(A,B)',
+        'D. AND(A,B) 無法用 NOR 建造'
+      ],
+      ans: 1,
+      explain: '答案是 B。推導：NOR(A,A)=A′，NOR(B,B)=B′，NOR(A′,B′)=(A′+B′)′=A·B（德摩根）。需要 3 個 NOR 閘：前兩個各做 NOT，第三個把結果做 NOR 得到 AND。'
+    },
+    {
+      q: 'NOR 閘在哪個電路中有著獨特應用？',
+      opts: ['A. 全加器（Full Adder）', 'B. SR Latch（閂鎖器）', 'C. 多工器（Multiplexer）', 'D. 解碼器（Decoder）'],
+      ans: 1,
+      explain: '答案是 B。SR Latch 由兩個 NOR 閘交叉回授構成，是最簡單的記憶電路，也是電腦記憶體的起源。雖然也可用 NAND 做 SR Latch，但兩者有效電位相反，設計邏輯不同。'
+    },
+    {
+      q: '下列對 NAND 和 NOR 的敘述，何者「錯誤」？',
+      opts: [
+        'A. NAND 和 NOR 各自都是功能完備集',
+        'B. NAND 和 NOR 在 CMOS 中都只需要 4 個電晶體',
+        'C. NAND 和 NOR 的兩輸入短接都能得到 NOT 閘',
+        'D. NAND 比 NOR 更省電晶體，所以 NOR 較少被使用'
+      ],
+      ans: 3,
+      explain: '答案是 D，這個說法是錯誤的。NAND 和 NOR 在 CMOS 中都需要 4 個電晶體，完全相同。兩者都是通用閘，在不同應用中各有優勢（NAND Flash 儲存、NOR SR Latch）。'
+    }
+  ]
+},
+
+// ──────────────────────────────
+// 第 9–30 回（Coming Soon）
+// ──────────────────────────────
+...Array.from({length: 22}, (_, i) => ({
+  id: i + 9,
+  title: UPCOMING_TITLES[i + 6],
   tagline: '',
   tags: [],
   content: null,
