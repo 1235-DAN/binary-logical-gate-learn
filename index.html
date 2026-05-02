@@ -1939,12 +1939,379 @@ OR   閘 ：  6 個（NOR  + NOT）
   ]
 },
 
+
 // ──────────────────────────────
-// 第 9–30 回（Coming Soon）
+// 第 9 回
 // ──────────────────────────────
-...Array.from({length: 22}, (_, i) => ({
-  id: i + 9,
-  title: UPCOMING_TITLES[i + 6],
+{
+  id: 9,
+  title: 'XOR 與 XNOR：「異同」的辨別器',
+  tagline: '能感知差異的閘門，加法器的心臟',
+  tags: ['XOR', 'XNOR', '異或', '奇偶校驗'],
+  content: `
+<h2>一、XOR 閘——感知「差異」的閘</h2>
+<p>前面學過的 OR 閘是「包含性 OR」：A=1 且 B=1 時輸出也是 1。但日常語言有時我們說的「或」是「兩者擇其一，不能都選」——這種「排除性 OR」就是 <strong>XOR 閘（Exclusive OR，異或閘）</strong>。</p>
+<p>XOR 閘的規則：<strong>兩個輸入不同（一個 0、一個 1），輸出才是 1；兩個輸入相同（都是 0 或都是 1），輸出是 0</strong>。XOR 可以理解為「偵測差異的感應器」——它能感知兩個訊號是否一致。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>想像兩個人各持一張牌，背面朝外。規則是：如果兩張牌<strong>不一樣</strong>（一張紅、一張黑），裁判亮燈；如果兩張牌<strong>一樣</strong>（都紅或都黑），裁判不亮燈。XOR 就是這個「差異偵測裁判」。這個能力在密碼學、錯誤偵測、加法器中都至關重要。</p>
+</div>
+
+<h2>二、XOR 閘的真值表</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>A</th><th>B</th><th>XOR 輸出 Y = A ⊕ B</th><th>說明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td>相同（都是 0）→ 輸出 0</td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td>不同 → 輸出 1</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td>不同 → 輸出 1</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td>相同（都是 1）→ 輸出 0</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>XOR 的另一個直覺：把 A 和 B 當成普通數字相加，只看個位數（不考慮進位）。0+0=0、0+1=1、1+0=1、1+1=<strong>0</strong>（進位的 1 被丟掉）。XOR 正是二進位加法的「個位數部分」，進位部分則由 AND 負責——這就是下一回要學的半加器！</p>
+</div>
+
+<h2>三、XOR 閘的電路符號</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 190" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <line x1="55" y1="72" x2="148" y2="72" stroke="#2471a3" stroke-width="2"/>
+    <line x1="55" y1="112" x2="148" y2="112" stroke="#2471a3" stroke-width="2"/>
+    <text x="25" y="77" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="25" y="117" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">B</text>
+    <path d="M150,57 Q165,92 150,127 Q195,127 224,92 Q195,57 150,57 Z" fill="#eaf4fb" stroke="#2471a3" stroke-width="2"/>
+    <path d="M143,57 Q156,92 143,127" fill="none" stroke="#2471a3" stroke-width="2.5"/>
+    <line x1="224" y1="92" x2="310" y2="92" stroke="#c0392b" stroke-width="2"/>
+    <text x="318" y="97" font-size="14" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Y</text>
+    <text x="186" y="97" text-anchor="middle" font-size="12" fill="#2471a3" font-family="sans-serif" font-weight="600">XOR</text>
+    <text x="130" y="152" text-anchor="middle" font-size="10" fill="#8888aa" font-family="sans-serif">額外弧線 = XOR 標誌</text>
+    <rect x="365" y="47" width="115" height="100" rx="6" fill="#f5f4ef" stroke="#d5d3ca"/>
+    <text x="422" y="64" text-anchor="middle" font-size="10" fill="#8888aa" font-family="sans-serif">真值表</text>
+    <text x="382" y="80" font-size="11" fill="#8888aa" font-family="JetBrains Mono">A  B   Y</text>
+    <text x="382" y="95" font-size="11" fill="#2471a3" font-family="JetBrains Mono">0  0   0</text>
+    <text x="382" y="109" font-size="11" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">0  1   1</text>
+    <text x="382" y="123" font-size="11" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">1  0   1</text>
+    <text x="382" y="137" font-size="11" fill="#2471a3" font-family="JetBrains Mono">1  1   0</text>
+  </svg>
+  <figcaption>圖 9-1　XOR 閘符號：OR 形狀加上輸入端額外弧線，是識別 XOR 的關鍵標誌。</figcaption>
+</div>
+
+<h2>四、XNOR 閘——感知「相同」的閘</h2>
+<p><strong>XNOR 閘（Exclusive NOR，同或閘）</strong>就是 XOR 後面加一個 NOT：兩輸入相同輸出 1，不同輸出 0。它是「相同偵測器」，和 XOR 的「差異偵測器」恰好互補。</p>
+
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>A</th><th>B</th><th>XNOR 輸出 Y = A ⊙ B</th><th>說明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td>相同 → 輸出 1</td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td>不同 → 輸出 0</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td>不同 → 輸出 0</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td>相同 → 輸出 1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>五、XOR 的布林代數與用基本閘實作</h2>
+<div class="code-block"><code><span class="c">// XOR 的符號與代數式</span>
+
+符號：   Y = A ⊕ B
+展開式： Y = A'B + AB'    <span class="c">← (A假B真) 或 (A真B假)</span>
+
+<span class="c">// 用 4 個 NAND 閘實作 XOR</span>
+G1 = NAND(A, B)       <span class="c">← (AB)'</span>
+G2 = NAND(A, G1)      <span class="c">← A'+ AB = A'+B</span>
+G3 = NAND(B, G1)      <span class="c">← B'+ AB = B'+A</span>
+Y  = NAND(G2, G3)     <span class="c">← A ⊕ B ✓</span></code></div>
+
+<h2>六、XOR 的三大殺手級應用</h2>
+<div class="term-grid">
+  <div class="term-card">
+    <div class="term-en">Half Adder</div>
+    <div class="term-zh">半加器（加法器核心）</div>
+    <div class="term-desc">Sum（和）= A XOR B；Carry（進位）= A AND B。XOR 算「這一位的和」，AND 算「是否進位」。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Parity Check</div>
+    <div class="term-zh">奇偶校驗</div>
+    <div class="term-desc">將一串位元全部 XOR：結果 0 = 偶數個 1，結果 1 = 奇數個 1。用於偵測傳輸錯誤——若接收端和發送端結果不符，代表有位元翻轉。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Bit Toggle</div>
+    <div class="term-zh">位元翻轉</div>
+    <div class="term-desc">A XOR 1 = A'（翻轉）；A XOR 0 = A（保持）。用 XOR 配合遮罩可精準翻轉特定位元，比 NOT 更靈活。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">XOR Encryption</div>
+    <div class="term-zh">XOR 加密</div>
+    <div class="term-desc">A XOR Key = 密文；密文 XOR Key = A（還原）。XOR 的「自反性」是最簡單加密的基礎，進階版是串流加密（Stream Cipher）的核心。</div>
+  </div>
+</div>
+
+<h2>七、XOR 的神奇性質</h2>
+<div class="code-block"><code><span class="c">// XOR 重要代數性質</span>
+
+自反性：  A ⊕ A = 0       <span class="c">← 任何數和自己 XOR 得 0</span>
+歸零律：  A ⊕ 0 = A       <span class="c">← 和 0 XOR 不變</span>
+交換律：  A ⊕ B = B ⊕ A
+結合律：  (A⊕B)⊕C = A⊕(B⊕C)
+反轉加密：(A ⊕ K) ⊕ K = A  <span class="c">← XOR 同一個 Key 兩次自動還原</span>
+
+<span class="c">// 奇偶校驗實例（偵測傳輸錯誤）</span>
+資料：  1 0 1 1 0 1 0
+串接：  1⊕0⊕1⊕1⊕0⊕1⊕0 = <span class="v">0</span>  <span class="c">← 偶數個 1（共 4 個）</span>
+若某位元翻轉後結果變成 1，代表有錯誤！</code></div>
+
+<div class="callout warning">
+  <span class="callout-icon"></span>
+  <p>XOR 加密雖然優雅，但「簡單 XOR 加密」有嚴重弱點：如果攻擊者知道明文（或能猜出部分內容），就能直接算出密鑰。現代密碼學（如 AES）雖然也用 XOR，但搭配複雜的密鑰排程和多輪混淆，遠非簡單 XOR 可比。</p>
+</div>
+  `,
+  quizzes: [
+    {
+      q: 'XOR 閘（A ⊕ B）輸出為 1 的條件是？',
+      opts: ['A. A 和 B 都是 1', 'B. A 和 B 都是 0', 'C. A 和 B 相同', 'D. A 和 B 不同'],
+      ans: 3,
+      explain: '答案是 D。XOR = 排除性 OR，只有當兩個輸入「不同」（一個 0、一個 1）時，輸出才是 1。兩個輸入相同（都 0 或都 1）則輸出 0。這就是為什麼 XOR 叫做「差異偵測器」。'
+    },
+    {
+      q: '計算 1010 ⊕ 0110 的結果（逐位元 XOR）？',
+      opts: ['A. 1100', 'B. 1000', 'C. 1110', 'D. 0100'],
+      ans: 0,
+      explain: '逐位元比較：1⊕0=1、0⊕1=1、1⊕1=0、0⊕0=0。結果是 1100。答案是 A。記住規則：相同得 0，不同得 1。'
+    },
+    {
+      q: '根據 XOR 的自反性（A ⊕ A = 0），(A ⊕ B) ⊕ B = ？',
+      opts: ['A. 0', 'B. B', 'C. A', 'D. A ⊕ B'],
+      ans: 2,
+      explain: '利用結合律和自反性：(A⊕B)⊕B = A⊕(B⊕B) = A⊕0 = A。答案是 C。這正是 XOR 加密的原理：加密 = A⊕Key；解密 = (A⊕Key)⊕Key = A，做兩次 XOR 自動還原！'
+    },
+    {
+      q: '半加器（Half Adder）中，計算「和（Sum）」用哪種閘？',
+      opts: ['A. AND 閘', 'B. OR 閘', 'C. XOR 閘', 'D. NAND 閘'],
+      ans: 2,
+      explain: '答案是 C。半加器中：Sum = A XOR B（本位和，忽略進位），Carry = A AND B（進位）。XOR 恰好模擬了二進位加法的個位數：1+1=0（進位到下一位）。'
+    },
+    {
+      q: 'XNOR 閘與 XOR 閘的關係是？',
+      opts: ['A. XNOR 是 XOR 的輸入反相版本', 'B. XNOR 是 XOR 輸出後加一個 NOT', 'C. XNOR 和 XOR 輸出完全相同', 'D. XNOR 只有三個輸入時才有意義'],
+      ans: 1,
+      explain: '答案是 B。XNOR = NOT XOR，即 XOR 輸出再反相。XNOR 是「相同偵測器」：兩輸入相同時輸出 1，不同時輸出 0——與 XOR 完全相反。XNOR 符號是在 XOR 符號輸出端加一個氣泡。'
+    }
+  ]
+},
+
+// ──────────────────────────────
+// 第 10 回
+// ──────────────────────────────
+{
+  id: 10,
+  title: '真值表的系統化建立方法',
+  tagline: '從混亂到清晰，用表格馴服任何邏輯式',
+  tags: ['真值表', '布林函數', '最小項', 'SOP'],
+  content: `
+<h2>一、為什麼需要真值表？</h2>
+<p>學完七種基本邏輯閘後，現實中的電路往往是多個閘的組合。面對複雜的組合邏輯式，例如 <strong>Y = (A + B) · C' + A · B</strong>，你能立刻說出每種輸入組合的輸出嗎？</p>
+<p><strong>真值表（Truth Table）</strong>是系統性回答這個問題的工具。它把所有可能的輸入組合一一列出，逐欄計算中間結果，最終得到輸出值。真值表不只是「答案表」，更是邏輯設計的分析、驗證、溝通工具。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>把真值表想成「全餐試菜記錄表」。一個餐廳有 3 種配料（A、B、C），顧客可以任意選擇有或沒有。廚師要確保不管顧客選哪種組合，都能做出正確的菜。真值表就是把所有 2³=8 種配料組合全列出來，逐一確認輸出結果，確保沒有任何情況被遺漏。</p>
+</div>
+
+<h2>二、建立真值表的四步驟</h2>
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p><strong>四步驟建立真值表：</strong><br>
+  ① <strong>確定輸入數量 n</strong>，共有 2ⁿ 列<br>
+  ② <strong>按二進位順序列出所有輸入組合</strong>（從 000...0 到 111...1）<br>
+  ③ <strong>拆解邏輯式，逐步計算中間訊號</strong>（每個子式一欄）<br>
+  ④ <strong>最後一欄得到輸出 Y</strong></p>
+</div>
+
+<h2>三、實例一：2 輸入組合邏輯式</h2>
+<p>試建立 <strong>Y = A·B + A'·B'</strong> 的真值表。（此式其實等於 XNOR，逐步計算驗證之。）</p>
+
+<div class="tb-wrap">
+<table>
+  <thead>
+    <tr><th>A</th><th>B</th><th>A·B</th><th>A'</th><th>B'</th><th>A'·B'</th><th>Y = A·B + A'·B'</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td>
+      <td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td>
+      <td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td>
+    </tr>
+    <tr>
+      <td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td>
+      <td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td>
+      <td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td>
+    </tr>
+    <tr>
+      <td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td>
+      <td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td>
+      <td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td>
+    </tr>
+    <tr>
+      <td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td>
+      <td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td>
+      <td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>輸出欄（Y）為 <strong>1, 0, 0, 1</strong>，正是 XNOR 的真值表——驗證成功！</p>
+
+<h2>四、實例二：3 輸入組合邏輯式</h2>
+<p>建立 <strong>Y = (A + B) · C'</strong> 的真值表（3 輸入 = 2³ = 8 列）。</p>
+
+<div class="tb-wrap">
+<table>
+  <thead>
+    <tr><th>A</th><th>B</th><th>C</th><th>A+B</th><th>C′</th><th>Y = (A+B)·C′</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>結果：只有「C=0 且 A 或 B 至少一個為 1」時，Y=1，共 3 種情況（列 3、5、7）。</p>
+
+<h2>五、SVG 圖解：輸入排列的二進位計數規律</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 205" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <text x="250" y="18" text-anchor="middle" font-size="13" fill="#1a1a2e" font-family="sans-serif" font-weight="600">3 輸入真值表的標準排列（二進位計數）</text>
+    <text x="90"  y="40" text-anchor="middle" font-size="12" fill="#8888aa" font-family="JetBrains Mono">A</text>
+    <text x="140" y="40" text-anchor="middle" font-size="12" fill="#8888aa" font-family="JetBrains Mono">B</text>
+    <text x="190" y="40" text-anchor="middle" font-size="12" fill="#8888aa" font-family="JetBrains Mono">C</text>
+    <text x="270" y="40" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">十進位列號</text>
+    <text x="410" y="40" text-anchor="middle" font-size="11" fill="#8888aa" font-family="sans-serif">最小項</text>
+    <g font-size="13" font-family="JetBrains Mono" text-anchor="middle">
+      <text x="90"  y="60" fill="#2471a3">0</text><text x="140" y="60" fill="#2471a3">0</text><text x="190" y="60" fill="#2471a3">0</text><text x="270" y="60" fill="#8888aa" font-size="11">0</text><text x="410" y="60" fill="#8888aa" font-size="11" font-family="sans-serif">m₀ = A'B'C'</text>
+      <text x="90"  y="80" fill="#2471a3">0</text><text x="140" y="80" fill="#2471a3">0</text><text x="190" y="80" fill="#c0392b">1</text><text x="270" y="80" fill="#8888aa" font-size="11">1</text><text x="410" y="80" fill="#8888aa" font-size="11" font-family="sans-serif">m₁ = A'B'C</text>
+      <text x="90"  y="100" fill="#2471a3">0</text><text x="140" y="100" fill="#c0392b">1</text><text x="190" y="100" fill="#2471a3">0</text><text x="270" y="100" fill="#8888aa" font-size="11">2</text><text x="410" y="100" fill="#8888aa" font-size="11" font-family="sans-serif">m₂ = A'BC'</text>
+      <text x="90"  y="120" fill="#2471a3">0</text><text x="140" y="120" fill="#c0392b">1</text><text x="190" y="120" fill="#c0392b">1</text><text x="270" y="120" fill="#8888aa" font-size="11">3</text><text x="410" y="120" fill="#8888aa" font-size="11" font-family="sans-serif">m₃ = A'BC</text>
+      <text x="90"  y="140" fill="#c0392b">1</text><text x="140" y="140" fill="#2471a3">0</text><text x="190" y="140" fill="#2471a3">0</text><text x="270" y="140" fill="#8888aa" font-size="11">4</text><text x="410" y="140" fill="#8888aa" font-size="11" font-family="sans-serif">m₄ = AB'C'</text>
+      <text x="90"  y="160" fill="#c0392b">1</text><text x="140" y="160" fill="#2471a3">0</text><text x="190" y="160" fill="#c0392b">1</text><text x="270" y="160" fill="#8888aa" font-size="11">5</text><text x="410" y="160" fill="#8888aa" font-size="11" font-family="sans-serif">m₅ = AB'C</text>
+      <text x="90"  y="180" fill="#c0392b">1</text><text x="140" y="180" fill="#c0392b">1</text><text x="190" y="180" fill="#2471a3">0</text><text x="270" y="180" fill="#8888aa" font-size="11">6</text><text x="410" y="180" fill="#8888aa" font-size="11" font-family="sans-serif">m₆ = ABC'</text>
+      <text x="90"  y="200" fill="#c0392b">1</text><text x="140" y="200" fill="#c0392b">1</text><text x="190" y="200" fill="#c0392b">1</text><text x="270" y="200" fill="#8888aa" font-size="11">7</text><text x="410" y="200" fill="#8888aa" font-size="11" font-family="sans-serif">m₇ = ABC</text>
+    </g>
+  </svg>
+  <figcaption>圖 10-1　3 輸入真值表標準排列。A 最高位（變化最慢），C 最低位（變化最快），從 000 計數到 111 共 8 列。每列對應一個最小項（Minterm）。</figcaption>
+</div>
+
+<h2>六、最小項（Minterm）與 SOP 標準式</h2>
+<div class="code-block"><code><span class="c">// 最小項定義（3 輸入系統）</span>
+
+m₀ = A'B'C'  ← 只在 A=0,B=0,C=0 時為 1
+m₃ = A'BC    ← 只在 A=0,B=1,C=1 時為 1
+m₅ = AB'C    ← 只在 A=1,B=0,C=1 時為 1
+m₇ = ABC     ← 只在 A=1,B=1,C=1 時為 1
+
+<span class="c">// SOP（積之和）：把輸出為 1 的最小項全部 OR 起來</span>
+Y = m₂ + m₄ + m₅ + m₆
+  = A'BC' + AB'C' + AB'C + ABC'
+  = Σm(2, 4, 5, 6)  <span class="c">← 簡寫形式</span></code></div>
+
+<div class="callout def">
+  <span class="callout-icon"></span>
+  <p><strong>積之和（SOP，Sum of Products）：</strong>找出真值表中輸出為 1 的所有列，各自寫成乘積項（AND），再全部 OR 起來。這是最直觀的布林式標準形式，也是卡諾圖（Karnaugh Map）化簡的起點。<strong>和之積（POS）</strong>則是對偶形式——從輸出為 0 的列建立式子。</p>
+</div>
+
+<h2>七、建立真值表的常見錯誤</h2>
+<div class="callout warning">
+  <span class="callout-icon"></span>
+  <p>三種最常見錯誤：<br>
+  ① <strong>列數不足</strong>：n 個輸入必須有 2ⁿ 列，少一列就可能遺漏重要情況。<br>
+  ② <strong>輸入順序混亂</strong>：沒有按二進位計數的標準順序，導致分析出錯。請務必從全 0 計數到全 1，最右列（最低位）變化最快。<br>
+  ③ <strong>運算優先順序錯誤</strong>：布林代數中 NOT 優先於 AND，AND 優先於 OR。<code>A + BC'</code> 應先算 <code>C'</code>，再算 <code>BC'</code>，最後加 A。</p>
+</div>
+
+<h2>八、從需求到電路的完整流程示範</h2>
+<div class="code-block"><code><span class="c">// 範例：「三個輸入中，恰好有奇數個 1 時，輸出 1」</span>
+
+步驟 1：建立真值表
+  A B C | Y
+  0 0 0 | 0  ← 0 個 1（偶數）
+  0 0 1 | 1  ← 1 個 1（奇數）✓
+  0 1 0 | 1  ← 1 個 1         ✓
+  0 1 1 | 0  ← 2 個 1（偶數）
+  1 0 0 | 1  ← 1 個 1         ✓
+  1 0 1 | 0  ← 2 個 1
+  1 1 0 | 0  ← 2 個 1
+  1 1 1 | 1  ← 3 個 1（奇數）✓
+
+步驟 2：寫出 SOP 式
+  Y = A'B'C + A'BC' + AB'C' + ABC
+
+步驟 3：化簡識別
+  Y = <span class="v">A ⊕ B ⊕ C</span>   ← 正好是三輸入 XOR！
+
+步驟 4：電路實作
+  兩個 XOR 閘串接即完成 ✓</code></div>
+<p>這個美麗的結果揭示：「奇數個 1 的偵測」等於多輸入 XOR，也是奇偶校驗電路的核心。</p>
+  `,
+  quizzes: [
+    {
+      q: '建立 4 個輸入變數的真值表，需要幾列？',
+      opts: ['A. 8 列', 'B. 12 列', 'C. 16 列', 'D. 32 列'],
+      ans: 2,
+      explain: 'n 個輸入需要 2ⁿ 列。4 個輸入 = 2⁴ = 16 列。答案是 C。每增加一個輸入，列數翻倍：1→2、2→4、3→8、4→16。'
+    },
+    {
+      q: '真值表中，最小項 m₅ 代表 3 輸入（A、B、C）系統中的哪種輸入組合？',
+      opts: ['A. A=0, B=1, C=0', 'B. A=1, B=0, C=1', 'C. A=1, B=0, C=0', 'D. A=0, B=1, C=1'],
+      ans: 1,
+      explain: '5 的二進位是 101，對應 A=1、B=0、C=1。答案是 B。最小項編號就是該列輸入的二進位數——A 是最高位，C 是最低位。m₅ = AB\'C。'
+    },
+    {
+      q: '布林式 Y = A\'B + AB\' 用真值表分析後，等同於哪個邏輯閘？',
+      opts: ['A. AND 閘', 'B. OR 閘', 'C. XOR 閘', 'D. XNOR 閘'],
+      ans: 2,
+      explain: '驗算：A=0,B=0→0；A=0,B=1→1；A=1,B=0→1；A=1,B=1→0。這正是 XOR 的真值表。答案是 C。A\'B + AB\' 就是 XOR 的標準 SOP 展開式——「A 假且 B 真，或 A 真且 B 假」即兩者不同。'
+    },
+    {
+      q: '「積之和（SOP）標準式」是如何從真值表建立的？',
+      opts: [
+        'A. 找出輸出為 0 的所有列，各寫一個乘積項再 OR',
+        'B. 找出輸出為 1 的所有列，各寫一個乘積項再 OR',
+        'C. 找出輸出為 1 的所有列，各寫一個和項再 AND',
+        'D. 找出輸出為 0 的所有列，各寫一個和項再 AND'
+      ],
+      ans: 1,
+      explain: '答案是 B。SOP = 積之和：對每個輸出為 1 的列，寫出對應的最小項（AND 積項），再把所有最小項 OR 起來。輸入為 1 的變數直接寫（A），輸入為 0 的取補數（A\'）。'
+    },
+    {
+      q: '在評估布林式時，正確的運算優先順序是？',
+      opts: [
+        'A. OR > AND > NOT',
+        'B. NOT > OR > AND',
+        'C. NOT > AND > OR',
+        'D. AND > OR > NOT'
+      ],
+      ans: 2,
+      explain: '答案是 C。布林代數運算優先順序：NOT（最高）> AND（次之）> OR（最低）。類比普通代數：NOT 像負號（最緊密），AND 像乘法，OR 像加法。所以 A + BC\' 先算 C\'（NOT），再算 BC\'（AND），最後算加法（OR）。'
+    }
+  ]
+},
+
+// ──────────────────────────────
+// 第 11–30 回（Coming Soon）
+// ──────────────────────────────
+...Array.from({length: 20}, (_, i) => ({
+  id: i + 11,
+  title: UPCOMING_TITLES[i + 8],
   tagline: '',
   tags: [],
   content: null,
