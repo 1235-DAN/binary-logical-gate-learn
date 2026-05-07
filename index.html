@@ -2306,12 +2306,830 @@ Y = m₂ + m₄ + m₅ + m₆
   ]
 },
 
+
 // ──────────────────────────────
-// 第 11–30 回（Coming Soon）
+// 第 11 回
 // ──────────────────────────────
-...Array.from({length: 20}, (_, i) => ({
-  id: i + 11,
-  title: UPCOMING_TITLES[i + 8],
+{
+  id: 11,
+  title: '邏輯電路圖的繪製與讀法',
+  tagline: '把布林式翻譯成電路圖，再把電路圖讀回布林式',
+  tags: ['電路圖', '組合邏輯', '訊號追蹤', '電路分析'],
+  content: `
+<h2>一、電路圖是什麼？</h2>
+<p>真值表告訴我們一個邏輯函數「輸出什麼」，布林代數式告訴我們「如何計算」，而<strong>邏輯電路圖（Logic Circuit Diagram）</strong>則告訴我們「用哪些閘、如何連線來實現這個計算」。三者是同一件事情的三種不同描述方式，可以互相轉換。</p>
+<p>電路圖是工程師在設計、驗證、溝通數位系統時最常用的語言。能讀懂電路圖，等於能讀懂電腦的「藍圖」。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>布林代數式就像食譜的文字說明（「先把蒜末炒香，再加入番茄…」），邏輯電路圖就像食譜的流程圖——用圖形符號和箭頭清楚呈現每個步驟的順序與連結。兩者內容相同，但圖形版讓人一眼就能看出「哪步先做、哪步後做、哪個結果被重複使用」。</p>
+</div>
+
+<h2>二、電路圖的基本元素</h2>
+<div class="term-grid">
+  <div class="term-card">
+    <div class="term-en">Gate Symbol</div>
+    <div class="term-zh">閘符號</div>
+    <div class="term-desc">AND（D 形）、OR（弧形）、NOT（三角加氣泡）、NAND/NOR（加氣泡）、XOR（加額外弧線）。每種閘有固定符號，不可混用。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Wire / Signal Line</div>
+    <div class="term-zh">導線／訊號線</div>
+    <div class="term-desc">連接閘輸入和輸出的線。水平或垂直，轉角為直角。有交叉點（dot）表示連接，無點表示跨越不連接。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Input / Output</div>
+    <div class="term-zh">輸入／輸出端</div>
+    <div class="term-desc">訊號從左側輸入端進入，從右側輸出端流出。慣例是資料從左往右流動，方便閱讀。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Fan-out</div>
+    <div class="term-zh">扇出</div>
+    <div class="term-desc">一個閘的輸出線分叉接到多個閘的輸入。同一訊號可以同時送到多個地方，但有實際電流驅動能力限制。</div>
+  </div>
+</div>
+
+<h2>三、布林式 → 電路圖（正向翻譯）</h2>
+<p>給定布林式 <strong>Y = A·B' + C</strong>，按層次建構電路：</p>
+<div class="code-block"><code><span class="c">// Y = A·B' + C 的電路圖建構步驟</span>
+
+步驟 1：找出運算層次（優先順序）
+  先算 B'    ← NOT 閘
+  再算 A·B'  ← AND 閘
+  最後 + C   ← OR 閘
+
+步驟 2：畫出每一層的閘
+  輸入 B → [NOT] → B'
+  輸入 A, B' → [AND] → A·B'
+  輸入 A·B', C → [OR] → Y
+
+步驟 3：連線（從左到右，從輸入到輸出）</code></div>
+
+<div class="diagram">
+  <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <text x="250" y="18" text-anchor="middle" font-size="12" fill="#1a1a2e" font-family="sans-serif" font-weight="600">Y = A·B' + C 的邏輯電路圖</text>
+    <text x="18" y="68" font-size="13" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="18" y="108" font-size="13" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">B</text>
+    <text x="18" y="168" font-size="13" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">C</text>
+    <line x1="30" y1="65" x2="195" y2="65" stroke="#2471a3" stroke-width="1.8"/>
+    <line x1="30" y1="105" x2="75" y2="105" stroke="#2471a3" stroke-width="1.8"/>
+    <polygon points="75,93 75,117 95,105" fill="#fef9e7" stroke="#b7950b" stroke-width="2"/>
+    <circle cx="101" cy="105" r="6" fill="#fff" stroke="#b7950b" stroke-width="2"/>
+    <text x="82" y="136" text-anchor="middle" font-size="9" fill="#b7950b" font-family="sans-serif">NOT</text>
+    <line x1="107" y1="105" x2="195" y2="82" stroke="#b7950b" stroke-width="1.8"/>
+    <path d="M195,55 L195,92 L215,92 Q242,92 242,73 Q242,55 215,55 Z" fill="#eafaf1" stroke="#1e8449" stroke-width="2"/>
+    <text x="217" y="77" text-anchor="middle" font-size="9" fill="#1e8449" font-family="sans-serif" font-weight="600">AND</text>
+    <line x1="242" y1="73" x2="310" y2="115" stroke="#1e8449" stroke-width="1.8"/>
+    <line x1="30" y1="165" x2="310" y2="138" stroke="#2471a3" stroke-width="1.8"/>
+    <path d="M310,108 Q322,122 310,136 Q338,136 358,122 Q338,108 310,108 Z" fill="#eaf4fb" stroke="#2471a3" stroke-width="2"/>
+    <text x="334" y="126" text-anchor="middle" font-size="9" fill="#2471a3" font-family="sans-serif" font-weight="600">OR</text>
+    <line x1="358" y1="122" x2="420" y2="122" stroke="#c0392b" stroke-width="2"/>
+    <text x="428" y="127" font-size="13" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Y</text>
+    <text x="130" y="98" font-size="10" fill="#b7950b" font-family="JetBrains Mono">B'</text>
+    <text x="260" y="68" font-size="10" fill="#1e8449" font-family="JetBrains Mono">A·B'</text>
+  </svg>
+  <figcaption>圖 11-1　布林式 Y = A·B' + C 的邏輯電路圖。訊號從左流向右，經過 NOT → AND → OR 三層。</figcaption>
+</div>
+
+<h2>四、電路圖 → 布林式（反向讀取）</h2>
+<p>讀懂電路圖的方法：<strong>從輸入端出發，追蹤每條訊號線，逐層寫出每個閘的輸出表達式，直到輸出端</strong>。</p>
+<div class="code-block"><code><span class="c">// 追蹤技巧：由左至右，逐閘標記</span>
+
+1. 在每條輸入線旁標上變數名稱（A, B, C…）
+2. 遇到第一層閘：寫出其輸出表達式
+   例：NOT(B) → 標記 "B'"
+3. 遇到第二層閘：引用前面標好的訊號
+   例：AND(A, B') → 標記 "A·B'"
+4. 繼續往右，直到最後一層閘即為 Y
+5. 整理得到 Y 的完整布林式</code></div>
+
+<h2>五、多層電路完整範例</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <text x="250" y="16" text-anchor="middle" font-size="12" fill="#1a1a2e" font-family="sans-serif" font-weight="600">Y = (A ⊕ B) · C 的電路圖</text>
+    <text x="15" y="58" font-size="13" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="15" y="95" font-size="13" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">B</text>
+    <text x="15" y="140" font-size="13" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">C</text>
+    <line x1="28" y1="55" x2="90" y2="55" stroke="#2471a3" stroke-width="1.8"/>
+    <line x1="28" y1="92" x2="90" y2="92" stroke="#2471a3" stroke-width="1.8"/>
+    <path d="M90,42 Q105,73 90,104 Q132,104 158,73 Q132,42 90,42 Z" fill="#eaf4fb" stroke="#2471a3" stroke-width="2"/>
+    <path d="M84,42 Q97,73 84,104" fill="none" stroke="#2471a3" stroke-width="2"/>
+    <text x="124" y="77" text-anchor="middle" font-size="9" fill="#2471a3" font-family="sans-serif" font-weight="600">XOR</text>
+    <line x1="158" y1="73" x2="270" y2="65" stroke="#1e8449" stroke-width="1.8"/>
+    <text x="200" y="62" font-size="10" fill="#1e8449" font-family="JetBrains Mono">A⊕B</text>
+    <line x1="28" y1="137" x2="270" y2="82" stroke="#2471a3" stroke-width="1.8"/>
+    <path d="M270,55 L270,92 L292,92 Q325,92 325,73 Q325,55 292,55 Z" fill="#eafaf1" stroke="#1e8449" stroke-width="2"/>
+    <text x="295" y="77" text-anchor="middle" font-size="9" fill="#1e8449" font-family="sans-serif" font-weight="600">AND</text>
+    <line x1="325" y1="73" x2="420" y2="73" stroke="#c0392b" stroke-width="2"/>
+    <text x="428" y="78" font-size="13" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Y</text>
+    <text x="362" y="60" font-size="9" fill="#c0392b" font-family="JetBrains Mono">(A⊕B)·C</text>
+  </svg>
+  <figcaption>圖 11-2　Y = (A ⊕ B) · C 的兩層電路。第一層 XOR 產生中間訊號 A⊕B，第二層 AND 結合 A⊕B 與 C 得到輸出。</figcaption>
+</div>
+
+<h2>六、電路圖的層數（Critical Path）</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>電路複雜度</th><th>層數</th><th>速度</th><th>閘數量（面積）</th></tr></thead>
+  <tbody>
+    <tr><td>兩層（SOP 標準式）</td><td>AND + OR = 2</td><td>最快</td><td>較多</td></tr>
+    <tr><td>多層化簡後</td><td>3～5 層</td><td>中等</td><td>較少</td></tr>
+    <tr><td>串列（Ripple Carry）</td><td>n × 閘延遲</td><td>最慢</td><td>最少</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>設計數位電路的兩大取捨：<strong>速度（少層）vs 面積（少閘）</strong>。兩層 AND-OR（SOP）速度最快但閘數多；多層電路省閘但每層增加延遲。現代 EDA 工具會根據設計規格自動在速度和面積之間取得最佳平衡。</p>
+</div>
+
+<h2>七、組合邏輯 vs 序向邏輯</h2>
+<div class="callout def">
+  <span class="callout-icon"></span>
+  <p><strong>組合邏輯（Combinational Logic）：</strong>輸出只由當前輸入決定，沒有記憶。電路圖是單向的（無回授迴路）。本回和前面幾回的所有電路都屬於此類。<br><br>
+  <strong>序向邏輯（Sequential Logic）：</strong>輸出由當前輸入「加上過去狀態」共同決定，有記憶。電路圖有回授迴路。SR Latch、正反器、計數器都是序向邏輯，後面幾回將詳述。</p>
+</div>
+  `,
+  quizzes: [
+    {
+      q: '在邏輯電路圖中，「扇出（Fan-out）」指的是什麼？',
+      opts: ['A. 電路的輸入訊號數量', 'B. 一個閘的輸出連接到多個閘的輸入', 'C. 電路從輸入到輸出的層數', 'D. 不同閘類型的總數量'],
+      ans: 1,
+      explain: '答案是 B。扇出（Fan-out）指一個閘的輸出線被分叉，同時送到多個後級閘的輸入端。有實際限制：每個閘的輸出驅動能力（電流）是有限的，扇出太大會導致訊號失真或時序問題。'
+    },
+    {
+      q: '給定電路：A 和 B 先進入 NAND 閘，輸出再進入 NOT 閘，最終輸出為 Y。Y 等於？',
+      opts: ['A. A\' + B\'', 'B. A · B', 'C. (A · B)\'', 'D. A\' · B\''],
+      ans: 1,
+      explain: '追蹤訊號：NAND(A,B) = (A·B)\'，NOT((A·B)\') = A·B。答案是 B。NAND 後接 NOT 等於 AND——這正是 AND 閘是 NAND+NOT 串接的逆向驗證。'
+    },
+    {
+      q: '「關鍵路徑（Critical Path）」在電路設計中代表什麼？',
+      opts: ['A. 電路中使用最多閘的那條路徑', 'B. 訊號從輸入到輸出，傳播延遲最長的路徑', 'C. 電路中最重要的輸入訊號', 'D. 電路設計圖中最中間的那條連線'],
+      ans: 1,
+      explain: '答案是 B。關鍵路徑是從輸入到輸出，閘數×單閘延遲最大的路徑，決定整個電路的最大工作頻率。縮短關鍵路徑是提升電路速度的核心目標。'
+    },
+    {
+      q: '組合邏輯和序向邏輯的根本區別是？',
+      opts: ['A. 組合邏輯用 AND/OR，序向邏輯用 NAND/NOR', 'B. 組合邏輯輸出只由當前輸入決定；序向邏輯輸出還受過去狀態影響', 'C. 組合邏輯速度較慢；序向邏輯速度較快', 'D. 組合邏輯用於算術；序向邏輯用於邏輯判斷'],
+      ans: 1,
+      explain: '答案是 B。關鍵差異在於「記憶性」：組合邏輯沒有記憶，輸出完全由當前輸入決定，無回授迴路；序向邏輯有記憶，輸出取決於當前輸入加上之前狀態，有回授迴路。'
+    },
+    {
+      q: '布林式 Y = A\'B + AB\' + C 需要哪些閘，以最直接的兩層 AND-OR 方式實作？',
+      opts: ['A. 2 個 NOT、2 個 AND、1 個 OR，共 2 層', 'B. 2 個 NOT、2 個 AND、1 個 OR，共 3 層', 'C. 1 個 NOT、2 個 AND、1 個 OR，共 2 層', 'D. 2 個 NOT、3 個 AND、1 個 OR，共 2 層'],
+      ans: 0,
+      explain: '答案是 A。需要：NOT(A)=A\'、NOT(B)=B\'（2 個 NOT）；AND(A\',B)、AND(A,B\')（2 個 AND）；OR(A\'B, AB\', C)（1 個 OR）。AND-OR 兩層結構，關鍵路徑 = 2 層。'
+    }
+  ]
+},
+
+// ──────────────────────────────
+// 第 12 回
+// ──────────────────────────────
+{
+  id: 12,
+  title: '加法器（一）：半加器的設計原理',
+  tagline: '從兩個閘到一位元加法，電腦算術的起點',
+  tags: ['半加器', 'XOR', 'AND', '二進位加法'],
+  content: `
+<h2>一、電腦怎麼做加法？</h2>
+<p>電腦處理的所有數字運算——加、減、乘、除——最終都要化簡為<strong>二進位加法</strong>。而二進位加法的最小單元，是「兩個 1 位元的數字相加」。這個最小加法器，叫做<strong>半加器（Half Adder）</strong>。</p>
+<p>先回顧二進位的加法規則：</p>
+<div class="code-block"><code><span class="c">// 兩個 1 位元二進位數相加的所有情況</span>
+
+0 + 0 = <span class="bit-0">0</span>    → 和 = 0，進位 = 0
+0 + 1 = <span class="bit-1">1</span>    → 和 = 1，進位 = 0
+1 + 0 = <span class="bit-1">1</span>    → 和 = 1，進位 = 0
+1 + 1 = <span class="bit-1">1</span><span class="bit-0">0</span>   → 和 = 0，進位 = 1  ← 「滿二進一」！</code></div>
+<p>注意 1+1=10（二進位），個位為 0，向前進位 1。一位元加法的結果需要<strong>兩個輸出</strong>：<strong>Sum（和）</strong>和 <strong>Carry（進位）</strong>。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>想像一個只能裝一顆蘋果的籃子。往空籃子放 1 顆：Sum=1、Carry=0。往已有 1 顆的籃子再放 1 顆：籃子滿了（Sum=0），多出 1 顆搬到「下一個籃子」（Carry=1）。半加器就是這個「一位元籃子的加法規則」。</p>
+</div>
+
+<h2>二、半加器的真值表</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>輸入 A</th><th>輸入 B</th><th>Sum (S)</th><th>Carry (C)</th><th>說明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td>0+0=0，無進位</td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td>0+1=1，無進位</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td>1+0=1，無進位</td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td>1+1=10，和=0，進位=1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>三、關鍵發現：Sum = XOR，Carry = AND</h2>
+<div class="code-block"><code><span class="c">// 對照已學過的邏輯閘真值表</span>
+
+Sum（S）欄：  0, 1, 1, 0  →  <span class="v">完全對應 XOR 閘！</span>
+Carry（C）欄：0, 0, 0, 1  →  <span class="v">完全對應 AND 閘！</span>
+
+因此：
+  S = A ⊕ B   （XOR 閘）
+  C = A · B   （AND 閘）
+
+<span class="c">// XOR 計算「不考慮進位的和」</span>
+<span class="c">// AND 計算「兩個都是 1 時才需要進位」</span></code></div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>半加器只需要<strong>兩個閘</strong>：一個 XOR 和一個 AND！這是我們第一次看到多個閘組合完成有意義的「算術運算」。這個簡單的兩閘電路，正是現代 CPU 裡數十億次加法計算的最基本單元。</p>
+</div>
+
+<h2>四、半加器的電路圖</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 210" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <text x="250" y="18" text-anchor="middle" font-size="13" fill="#1a1a2e" font-family="sans-serif" font-weight="600">半加器（Half Adder）電路圖</text>
+    <text x="18" y="82" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <line x1="32" y1="79" x2="80" y2="79" stroke="#2471a3" stroke-width="2"/>
+    <text x="18" y="132" font-size="14" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">B</text>
+    <line x1="32" y1="129" x2="80" y2="129" stroke="#2471a3" stroke-width="2"/>
+    <line x1="62" y1="79" x2="62" y2="155" stroke="#2471a3" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <line x1="62" y1="155" x2="230" y2="155" stroke="#2471a3" stroke-width="1.8"/>
+    <line x1="75" y1="129" x2="75" y2="172" stroke="#2471a3" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <line x1="75" y1="172" x2="230" y2="172" stroke="#2471a3" stroke-width="1.8"/>
+    <path d="M80,65 Q95,96 80,127 Q122,127 150,96 Q122,65 80,65 Z" fill="#eaf4fb" stroke="#2471a3" stroke-width="2"/>
+    <path d="M74,65 Q87,96 74,127" fill="none" stroke="#2471a3" stroke-width="2"/>
+    <text x="113" y="100" text-anchor="middle" font-size="10" fill="#2471a3" font-family="sans-serif" font-weight="600">XOR</text>
+    <line x1="150" y1="96" x2="420" y2="96" stroke="#c0392b" stroke-width="2"/>
+    <text x="428" y="100" font-size="13" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">S</text>
+    <text x="290" y="88" font-size="10" fill="#c0392b" font-family="sans-serif">Sum = A ⊕ B</text>
+    <path d="M230,147 L230,180 L250,180 Q278,180 278,163 Q278,147 250,147 Z" fill="#eafaf1" stroke="#1e8449" stroke-width="2"/>
+    <text x="252" y="167" text-anchor="middle" font-size="10" fill="#1e8449" font-family="sans-serif" font-weight="600">AND</text>
+    <line x1="278" y1="163" x2="420" y2="163" stroke="#1e8449" stroke-width="2"/>
+    <text x="428" y="167" font-size="13" fill="#1e8449" font-family="JetBrains Mono" font-weight="600">C</text>
+    <text x="340" y="155" font-size="10" fill="#1e8449" font-family="sans-serif">Carry = A · B</text>
+    <circle cx="62" cy="79" r="3" fill="#2471a3"/>
+    <circle cx="75" cy="129" r="3" fill="#2471a3"/>
+  </svg>
+  <figcaption>圖 12-1　半加器電路圖。A 和 B 同時送到 XOR（產生 Sum）和 AND（產生 Carry）。兩個輸出完整描述一位元加法結果。</figcaption>
+</div>
+
+<h2>五、為什麼叫「半」加器？</h2>
+<p>半加器被稱為「半」，是因為它<strong>不能處理來自上一位的進位輸入（Carry-in）</strong>。在多位元加法中，每一個位元位置（除了最低位）都可能收到來自低位的進位：</p>
+<div class="code-block"><code><span class="c">// 多位元二進位加法示例</span>
+
+      <span class="bit-1">1</span> <span class="bit-1">1</span>     ← 進位
+  0 <span class="bit-1">1</span> <span class="bit-1">1</span> <span class="bit-1">1</span>    (十進位 7)
++ 0 <span class="bit-1">1</span> <span class="bit-0">0</span> <span class="bit-1">1</span>    (十進位 5)
+─────────
+  <span class="bit-1">1</span> <span class="bit-1">1</span> <span class="bit-0">0</span> <span class="bit-0">0</span>    (十進位 12)
+
+中間位（bit 1）= A 的該位 + B 的該位 + 來自 bit 0 的進位
+→ 三個輸入的加法！半加器只能處理兩個輸入，不夠用！</code></div>
+<p>解決方案就是下一回要學的<strong>全加器（Full Adder）</strong>——它有三個輸入（A、B 加上進位輸入 Cin），能正確處理所有位元的加法。</p>
+
+<h2>六、半加器的應用場景</h2>
+<div class="term-grid">
+  <div class="term-card">
+    <div class="term-en">Lowest Bit Addition</div>
+    <div class="term-zh">最低位元加法</div>
+    <div class="term-desc">多位元加法器中，最低位（bit 0）不會收到進位輸入，可以用半加器。其他位元需要全加器。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Increment by 1</div>
+    <div class="term-zh">加一電路</div>
+    <div class="term-desc">計數器的「+1」操作可以用一串半加器實作。每個半加器的 Carry 輸出連到下一位元的輸入。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Parity Generator</div>
+    <div class="term-zh">奇偶產生器</div>
+    <div class="term-desc">半加器的 Sum 輸出（XOR）天然具有奇偶校驗功能：多個 XOR 串接可計算一串位元中 1 的個數的奇偶性。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Subtractor Base</div>
+    <div class="term-zh">減法器基礎</div>
+    <div class="term-desc">透過二補數表示法，減法可轉換為加法。半加器是建構減法器的基本元件之一（第 14 回詳述）。</div>
+  </div>
+</div>
+
+<h2>七、半加器完整規格摘要</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>項目</th><th>說明</th></tr></thead>
+  <tbody>
+    <tr><td>輸入數量</td><td>2 個（A、B）</td></tr>
+    <tr><td>輸出數量</td><td>2 個（Sum、Carry）</td></tr>
+    <tr><td>Sum 邏輯式</td><td>S = A ⊕ B（XOR）</td></tr>
+    <tr><td>Carry 邏輯式</td><td>C = A · B（AND）</td></tr>
+    <tr><td>所需閘數</td><td>2 個（1 XOR + 1 AND）</td></tr>
+    <tr><td>最大輸出值</td><td>進位=1, 和=0（二進位 10 = 十進位 2）</td></tr>
+    <tr><td>核心限制</td><td>不接受進位輸入（Carry-in），只能用於最低位</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout warning">
+  <span class="callout-icon"></span>
+  <p>常見混淆：半加器只能做最低位的加法。在多位元加法中，bit 1 以上的位元必須用全加器（三個輸入）。把多個全加器串接（漣波進位加法器）就能做任意位元寬的加法——這正是 CPU 的 ALU 內部核心結構，下一回詳述。</p>
+</div>
+  `,
+  quizzes: [
+    {
+      q: '半加器的「Sum（和）」輸出用哪種邏輯閘實現？',
+      opts: ['A. AND 閘', 'B. OR 閘', 'C. XOR 閘', 'D. NAND 閘'],
+      ans: 2,
+      explain: '答案是 C。半加器：Sum = A ⊕ B（XOR），Carry = A · B（AND）。XOR 恰好模擬不考慮進位的二進位加法個位數：1+1 的個位是 0（XOR 輸出 0），進位由 AND 另外輸出。'
+    },
+    {
+      q: '當 A=1、B=1 時，半加器的兩個輸出（Sum, Carry）分別是？',
+      opts: ['A. Sum=1, Carry=0', 'B. Sum=0, Carry=0', 'C. Sum=1, Carry=1', 'D. Sum=0, Carry=1'],
+      ans: 3,
+      explain: '答案是 D。1+1 = 10（二進位）：個位（Sum）= 0，進位（Carry）= 1。驗算：Sum = 1 XOR 1 = 0 ✓；Carry = 1 AND 1 = 1 ✓。這是半加器唯一產生進位的情況。'
+    },
+    {
+      q: '為什麼半加器被稱為「半」加器？',
+      opts: ['A. 因為它只能做加法，不能做減法', 'B. 因為它只有一個輸出（Sum），沒有進位輸出', 'C. 因為它不接受來自低位的進位輸入（Carry-in），只能用於最低位元', 'D. 因為它的速度只有全加器的一半'],
+      ans: 2,
+      explain: '答案是 C。半加器「半」的意思是：它沒有「進位輸入（Carry-in）」，無法處理上一位傳來的進位。在多位元加法中，bit 1 以上的位元都需要有三個輸入的全加器。'
+    },
+    {
+      q: '一個半加器由哪兩種基本邏輯閘組成？',
+      opts: ['A. AND + OR', 'B. OR + NOT', 'C. XOR + AND', 'D. XOR + OR'],
+      ans: 2,
+      explain: '答案是 C。半加器 = XOR 閘（計算 Sum）+ AND 閘（計算 Carry）。只需兩個閘就能完成一位元加法的兩個輸出。'
+    },
+    {
+      q: '4 位元加法 1011 + 0101，最低位（bit 0）的加法結果 Sum 和 Carry 各是多少？',
+      opts: ['A. Sum=0, Carry=1', 'B. Sum=1, Carry=0', 'C. Sum=1, Carry=1', 'D. Sum=0, Carry=0'],
+      ans: 0,
+      explain: '最低位（bit 0）：A=1，B=1。Sum = 1 XOR 1 = 0；Carry = 1 AND 1 = 1。答案是 A。這個進位（Carry=1）會傳遞到 bit 1 的加法中，這就是為什麼 bit 1 需要全加器（三個輸入）。'
+    }
+  ]
+},
+
+
+// ──────────────────────────────
+// 第 13 回
+// ──────────────────────────────
+{
+  id: 13,
+  title: '加法器（二）：全加器與進位傳遞',
+  tagline: '三個輸入、兩個輸出，多位元加法的核心磚塊',
+  tags: ['全加器', 'Carry-in', '組合邏輯', '加法器'],
+  content: `
+<h2>一、半加器的缺陷回顧</h2>
+<p>上一回學到半加器（Half Adder）：兩個輸入（A、B），兩個輸出（Sum、Carry）。它完美解決了最低位元的加法，卻有一個致命缺陷——<strong>無法接收來自低位的進位輸入（Carry-in）</strong>。</p>
+<p>在現實的多位元加法中，除了最低位（bit 0）之外，每一個位元位置都可能從下一個低位接收進位。如果只用半加器，這些進位就會被完全忽略，計算結果就會出錯。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>想像一排出納窗口做換鈔。每個窗口（位元）負責處理自己的零錢（A + B），但有時上一個窗口會傳過來一枚多餘的硬幣（進位 Cin）。半加器的窗口員工不知道怎麼處理這枚傳來的硬幣，只好把它丟掉——結果帳就算錯了。全加器的員工則訓練有素：A + B + Cin，三個都算進去，再正確地決定「和」與「是否往下一個窗口進位」。</p>
+</div>
+
+<h2>二、全加器的定義</h2>
+<p><strong>全加器（Full Adder，FA）</strong>有<strong>三個輸入</strong>：A、B、以及進位輸入 <strong>Cin（Carry-in）</strong>，以及<strong>兩個輸出</strong>：Sum（和）和 <strong>Cout（Carry-out，進位輸出）</strong>。</p>
+<p>它計算 A + B + Cin 的結果，並把「個位」給 Sum，「進位」給 Cout。</p>
+
+<h2>三、全加器的真值表</h2>
+<p>三個輸入 = 2³ = 8 種組合：</p>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>A</th><th>B</th><th>Cin</th><th>A+B+Cin</th><th>Sum (S)</th><th>Cout (C)</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td>0</td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td>1</td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td>1</td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td>2</td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-0">0</span></td><td>1</td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td><td>2</td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-0">0</span></td><td>2</td><td><span class="bit-0">0</span></td><td><span class="bit-1">1</span></td></tr>
+    <tr><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td><td>3</td><td><span class="bit-1">1</span></td><td><span class="bit-1">1</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>觀察真值表的規律：<strong>Sum</strong> = 三個輸入中 1 的個數為奇數時為 1（0→0、1→1、2→0、3→1）。<strong>Cout</strong> = 三個輸入中有兩個或兩個以上為 1 時為 1（即「多數決」邏輯：過半則進位）。</p>
+</div>
+
+<h2>四、全加器的布林式推導</h2>
+<div class="code-block"><code><span class="c">// 從真值表推導布林式</span>
+
+<span class="c">// Sum：三個輸入奇數個 1 → 多輸入 XOR！</span>
+S = A ⊕ B ⊕ Cin
+
+<span class="c">// Cout：任意兩個以上輸入為 1 → 三種「配對」的 OR</span>
+Cout = A·B + A·Cin + B·Cin
+
+<span class="c">// 驗算 Cout（A=1,B=1,Cin=1）：</span>
+<span class="c">// = 1·1 + 1·1 + 1·1 = 1+1+1 = 1 ✓</span>
+
+<span class="c">// 全加器另一種實作方式：用兩個半加器 + 一個 OR</span>
+HA₁：S₁ = A ⊕ B,   C₁ = A·B
+HA₂：S  = S₁ ⊕ Cin, C₂ = S₁·Cin
+Cout = C₁ + C₂
+</code></div>
+
+<h2>五、全加器電路圖（兩個半加器串接）</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <text x="250" y="16" text-anchor="middle" font-size="12" fill="#1a1a2e" font-family="sans-serif" font-weight="600">全加器（Full Adder）= 兩個半加器 + OR 閘</text>
+
+    <!-- Input labels -->
+    <text x="8" y="70" font-size="12" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">A</text>
+    <text x="8" y="100" font-size="12" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">B</text>
+    <text x="8" y="175" font-size="12" fill="#2471a3" font-family="JetBrains Mono" font-weight="600">Cin</text>
+
+    <!-- Input wires to HA1 -->
+    <line x1="22" y1="67" x2="70" y2="67" stroke="#2471a3" stroke-width="1.8"/>
+    <line x1="22" y1="97" x2="70" y2="97" stroke="#2471a3" stroke-width="1.8"/>
+
+    <!-- HA1 box -->
+    <rect x="70" y="50" width="90" height="62" rx="8" fill="#eaf4fb" stroke="#2471a3" stroke-width="2"/>
+    <text x="115" y="78" text-anchor="middle" font-size="12" fill="#2471a3" font-family="sans-serif" font-weight="600">HA₁</text>
+    <text x="115" y="96" text-anchor="middle" font-size="9" fill="#8888aa" font-family="sans-serif">Half Adder</text>
+
+    <!-- HA1 outputs -->
+    <!-- S1 wire -->
+    <line x1="160" y1="67" x2="220" y2="67" stroke="#1e8449" stroke-width="1.8"/>
+    <text x="185" y="60" font-size="9" fill="#1e8449" font-family="JetBrains Mono">S₁=A⊕B</text>
+    <!-- C1 wire (goes down to OR) -->
+    <line x1="160" y1="97" x2="195" y2="97" stroke="#b7950b" stroke-width="1.8"/>
+    <line x1="195" y1="97" x2="195" y2="185" stroke="#b7950b" stroke-width="1.8"/>
+    <line x1="195" y1="185" x2="330" y2="185" stroke="#b7950b" stroke-width="1.8"/>
+    <text x="170" y="110" font-size="9" fill="#b7950b" font-family="JetBrains Mono">C₁</text>
+
+    <!-- Cin wire to HA2 -->
+    <line x1="22" y1="172" x2="175" y2="172" stroke="#2471a3" stroke-width="1.8"/>
+    <line x1="175" y1="172" x2="220" y2="95" stroke="#2471a3" stroke-width="1.8"/>
+
+    <!-- HA2 box -->
+    <rect x="220" y="50" width="90" height="62" rx="8" fill="#eafaf1" stroke="#1e8449" stroke-width="2"/>
+    <text x="265" y="78" text-anchor="middle" font-size="12" fill="#1e8449" font-family="sans-serif" font-weight="600">HA₂</text>
+    <text x="265" y="96" text-anchor="middle" font-size="9" fill="#8888aa" font-family="sans-serif">Half Adder</text>
+
+    <!-- HA2 outputs -->
+    <!-- Sum output -->
+    <line x1="310" y1="67" x2="430" y2="67" stroke="#c0392b" stroke-width="2"/>
+    <text x="438" y="71" font-size="12" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">S</text>
+    <text x="355" y="58" font-size="9" fill="#c0392b" font-family="sans-serif">Sum = S₁⊕Cin</text>
+    <!-- C2 wire to OR -->
+    <line x1="310" y1="97" x2="330" y2="97" stroke="#b7950b" stroke-width="1.8"/>
+    <line x1="330" y1="97" x2="330" y2="168" stroke="#b7950b" stroke-width="1.8"/>
+    <text x="316" y="115" font-size="9" fill="#b7950b" font-family="JetBrains Mono">C₂</text>
+
+    <!-- OR gate -->
+    <path d="M330,162 Q342,176 330,190 Q358,190 376,176 Q358,162 330,162 Z" fill="#fef9e7" stroke="#b7950b" stroke-width="2"/>
+    <text x="354" y="180" text-anchor="middle" font-size="9" fill="#b7950b" font-family="sans-serif" font-weight="600">OR</text>
+
+    <!-- Cout output -->
+    <line x1="376" y1="176" x2="430" y2="176" stroke="#c0392b" stroke-width="2"/>
+    <text x="438" y="180" font-size="12" fill="#c0392b" font-family="JetBrains Mono" font-weight="600">Cout</text>
+    <text x="390" y="165" font-size="9" fill="#c0392b" font-family="sans-serif">C₁+C₂</text>
+
+    <!-- dot at wire fork -->
+    <circle cx="195" cy="97" r="3" fill="#b7950b"/>
+    <circle cx="175" cy="172" r="3" fill="#2471a3"/>
+  </svg>
+  <figcaption>圖 13-1　全加器 = 半加器 HA₁（計算 A+B）+ 半加器 HA₂（加上 Cin）+ OR 閘（合併進位）。共需 5 個閘（2 XOR + 2 AND + 1 OR）。</figcaption>
+</div>
+
+<h2>六、全加器的閘數與規格</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>項目</th><th>半加器</th><th>全加器</th></tr></thead>
+  <tbody>
+    <tr><td>輸入數量</td><td>2（A, B）</td><td>3（A, B, Cin）</td></tr>
+    <tr><td>輸出數量</td><td>2（Sum, Carry）</td><td>2（Sum, Cout）</td></tr>
+    <tr><td>Sum 公式</td><td>A ⊕ B</td><td>A ⊕ B ⊕ Cin</td></tr>
+    <tr><td>Carry 公式</td><td>A · B</td><td>A·B + A·Cin + B·Cin</td></tr>
+    <tr><td>所需閘數</td><td>2（XOR + AND）</td><td>5（2 XOR + 2 AND + OR）</td></tr>
+    <tr><td>使用位置</td><td>最低位（bit 0）</td><td>所有其他位元</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>七、全加器的應用：4 位元加法示範</h2>
+<div class="code-block"><code><span class="c">// 以 4 位元加法器計算 0111 + 0101 = 1100</span>
+<span class="c">// bit 0（最低位）用半加器，bit 1~3 用全加器</span>
+
+位元   閘    A   B  Cin  →  Sum  Cout
+bit 0  HA    1   1   —  →   0    1   ← 1+1=10
+bit 1  FA    1   0   1  →   0    1   ← 1+0+1=10
+bit 2  FA    1   1   1  →   1    1   ← 1+1+1=11
+bit 3  FA    0   0   1  →   1    0   ← 0+0+1=1
+
+結果（從 bit 3 到 bit 0）：<span class="v">1100</span>
+十進位驗算：7 + 5 = 12 = 1100₂ ✓</code></div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>注意每一個 FA 的 Cout 都連到下一個高位的 Cin——進位像漣波一樣從低位「波動」到高位，這就是下一回要深入討論的<strong>漣波進位加法器（Ripple Carry Adder）</strong>的核心概念。</p>
+</div>
+  `,
+  quizzes: [
+    {
+      q: '全加器（Full Adder）與半加器的最關鍵差異是？',
+      opts: [
+        'A. 全加器有更多輸出端',
+        'B. 全加器多了一個進位輸入（Carry-in），可處理來自低位的進位',
+        'C. 全加器使用不同種類的邏輯閘',
+        'D. 全加器的速度比半加器快'
+      ],
+      ans: 1,
+      explain: '答案是 B。全加器的核心改進是增加了第三個輸入 Cin（Carry-in），能夠把來自低位的進位也納入計算。這使得全加器可以用於多位元加法的中間位元（bit 1 以上），而半加器只能用於最低位（bit 0）。'
+    },
+    {
+      q: '全加器中 A=1、B=0、Cin=1 時，Sum 和 Cout 各是多少？',
+      opts: [
+        'A. Sum=0, Cout=0',
+        'B. Sum=1, Cout=1',
+        'C. Sum=0, Cout=1',
+        'D. Sum=1, Cout=0'
+      ],
+      ans: 2,
+      explain: '1+0+1=2，二進位為 10：Sum（個位）= 0，Cout（進位）= 1。答案是 C。驗算：S = 1⊕0⊕1 = 0 ✓；Cout = 1·0 + 1·1 + 0·1 = 0+1+0 = 1 ✓。'
+    },
+    {
+      q: '全加器的 Cout（進位輸出）布林式為何？',
+      opts: [
+        'A. A ⊕ B ⊕ Cin',
+        'B. A + B + Cin',
+        'C. A·B + A·Cin + B·Cin',
+        'D. (A + B) · Cin'
+      ],
+      ans: 2,
+      explain: '答案是 C。Cout = A·B + A·Cin + B·Cin，意思是「任意兩個輸入同時為 1，就產生進位」（多數決邏輯）。A⊕B⊕Cin 是 Sum 的公式，不要混淆。'
+    },
+    {
+      q: '用「兩個半加器 + 一個 OR 閘」實作全加器，共需要幾個基本邏輯閘？',
+      opts: ['A. 3 個', 'B. 4 個', 'C. 5 個', 'D. 6 個'],
+      ans: 2,
+      explain: '答案是 C。每個半加器 = 1 XOR + 1 AND，兩個半加器共 2 XOR + 2 AND = 4 個閘，再加上最後合併進位的 OR 閘，共 5 個閘。這是全加器最經典的實作方式。'
+    },
+    {
+      q: '在 4 位元加法器中，哪個位元位置「可以」使用半加器而不需要全加器？',
+      opts: ['A. 最高位（bit 3）', 'B. 次高位（bit 2）', 'C. 次低位（bit 1）', 'D. 最低位（bit 0）'],
+      ans: 3,
+      explain: '答案是 D。只有最低位（bit 0）不會從任何低位接收進位（它沒有更低的位元），所以可以用半加器。bit 1～bit 3 都需要接收上一位的 Cout 作為自己的 Cin，必須用全加器。'
+    }
+  ]
+},
+
+// ──────────────────────────────
+// 第 14 回
+// ──────────────────────────────
+{
+  id: 14,
+  title: '多位元加法器與漣波進位',
+  tagline: '串接全加器，建造 CPU 的算術核心',
+  tags: ['漣波進位', '超前進位', '加法器', 'ALU'],
+  content: `
+<h2>一、把全加器串起來</h2>
+<p>學會了全加器，下一步就是把多個全加器串在一起，完成任意位元寬度的加法。最直覺的做法叫做<strong>漣波進位加法器（Ripple Carry Adder，RCA）</strong>——把低位的 Cout 直接連到高位的 Cin，進位像水波一樣從低位「漣漪」到高位。</p>
+
+<div class="callout analogy">
+  <span class="callout-icon"></span>
+  <p>想像一排多米諾骨牌。最低位的骨牌倒下（產生進位），撞倒旁邊的（傳到下一位），再撞倒再旁邊的……進位就這樣一個接一個地傳遞，直到最高位為止。這就是「漣波（Ripple）」的直觀意象——進位像漣波一樣從右向左擴散。</p>
+</div>
+
+<h2>二、4 位元漣波進位加法器</h2>
+<div class="diagram">
+  <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+    <text x="250" y="16" text-anchor="middle" font-size="12" fill="#1a1a2e" font-family="sans-serif" font-weight="600">4 位元漣波進位加法器（Ripple Carry Adder）</text>
+
+    <!-- FA boxes bit 0~3 from right to left -->
+    <!-- bit 0 (HA, leftmost in diagram = rightmost in binary) -->
+    <rect x="30" y="55" width="65" height="80" rx="8" fill="#eaf4fb" stroke="#2471a3" stroke-width="2"/>
+    <text x="62" y="88" text-anchor="middle" font-size="11" fill="#2471a3" font-family="sans-serif" font-weight="600">HA</text>
+    <text x="62" y="104" text-anchor="middle" font-size="9" fill="#8888aa" font-family="sans-serif">bit 0</text>
+
+    <!-- bit 1 -->
+    <rect x="145" y="55" width="65" height="80" rx="8" fill="#eafaf1" stroke="#1e8449" stroke-width="2"/>
+    <text x="177" y="88" text-anchor="middle" font-size="11" fill="#1e8449" font-family="sans-serif" font-weight="600">FA</text>
+    <text x="177" y="104" text-anchor="middle" font-size="9" fill="#8888aa" font-family="sans-serif">bit 1</text>
+
+    <!-- bit 2 -->
+    <rect x="260" y="55" width="65" height="80" rx="8" fill="#eafaf1" stroke="#1e8449" stroke-width="2"/>
+    <text x="292" y="88" text-anchor="middle" font-size="11" fill="#1e8449" font-family="sans-serif" font-weight="600">FA</text>
+    <text x="292" y="104" text-anchor="middle" font-size="9" fill="#8888aa" font-family="sans-serif">bit 2</text>
+
+    <!-- bit 3 -->
+    <rect x="375" y="55" width="65" height="80" rx="8" fill="#eafaf1" stroke="#1e8449" stroke-width="2"/>
+    <text x="407" y="88" text-anchor="middle" font-size="11" fill="#1e8449" font-family="sans-serif" font-weight="600">FA</text>
+    <text x="407" y="104" text-anchor="middle" font-size="9" fill="#8888aa" font-family="sans-serif">bit 3</text>
+
+    <!-- A inputs (top) -->
+    <text x="47" y="45" text-anchor="middle" font-size="10" fill="#2471a3" font-family="JetBrains Mono">A₀</text>
+    <text x="162" y="45" text-anchor="middle" font-size="10" fill="#2471a3" font-family="JetBrains Mono">A₁</text>
+    <text x="277" y="45" text-anchor="middle" font-size="10" fill="#2471a3" font-family="JetBrains Mono">A₂</text>
+    <text x="392" y="45" text-anchor="middle" font-size="10" fill="#2471a3" font-family="JetBrains Mono">A₃</text>
+    <line x1="47" y1="47" x2="47" y2="55" stroke="#2471a3" stroke-width="1.5"/>
+    <line x1="162" y1="47" x2="162" y2="55" stroke="#2471a3" stroke-width="1.5"/>
+    <line x1="277" y1="47" x2="277" y2="55" stroke="#2471a3" stroke-width="1.5"/>
+    <line x1="392" y1="47" x2="392" y2="55" stroke="#2471a3" stroke-width="1.5"/>
+
+    <!-- B inputs (bottom) -->
+    <text x="77" y="165" text-anchor="middle" font-size="10" fill="#2471a3" font-family="JetBrains Mono">B₀</text>
+    <text x="192" y="165" text-anchor="middle" font-size="10" fill="#2471a3" font-family="JetBrains Mono">B₁</text>
+    <text x="307" y="165" text-anchor="middle" font-size="10" fill="#2471a3" font-family="JetBrains Mono">B₂</text>
+    <text x="422" y="165" text-anchor="middle" font-size="10" fill="#2471a3" font-family="JetBrains Mono">B₃</text>
+    <line x1="77" y1="155" x2="77" y2="163" stroke="#2471a3" stroke-width="1.5"/>
+    <line x1="192" y1="155" x2="192" y2="163" stroke="#2471a3" stroke-width="1.5"/>
+    <line x1="307" y1="155" x2="307" y2="163" stroke="#2471a3" stroke-width="1.5"/>
+    <line x1="422" y1="155" x2="422" y2="163" stroke="#2471a3" stroke-width="1.5"/>
+
+    <!-- Carry ripple arrows: Cout of bit0 → Cin of bit1, etc. -->
+    <line x1="95" y1="95" x2="145" y2="95" stroke="#c0392b" stroke-width="2"/>
+    <polygon points="142,91 142,99 148,95" fill="#c0392b"/>
+    <text x="118" y="88" font-size="9" fill="#c0392b" font-family="JetBrains Mono">C₀</text>
+
+    <line x1="210" y1="95" x2="260" y2="95" stroke="#c0392b" stroke-width="2"/>
+    <polygon points="257,91 257,99 263,95" fill="#c0392b"/>
+    <text x="233" y="88" font-size="9" fill="#c0392b" font-family="JetBrains Mono">C₁</text>
+
+    <line x1="325" y1="95" x2="375" y2="95" stroke="#c0392b" stroke-width="2"/>
+    <polygon points="372,91 372,99 378,95" fill="#c0392b"/>
+    <text x="348" y="88" font-size="9" fill="#c0392b" font-family="JetBrains Mono">C₂</text>
+
+    <!-- Final Cout -->
+    <line x1="440" y1="95" x2="490" y2="95" stroke="#c0392b" stroke-width="2"/>
+    <text x="468" y="88" font-size="9" fill="#c0392b" font-family="JetBrains Mono">Cout</text>
+
+    <!-- Sum outputs (bottom) -->
+    <text x="62" y="185" text-anchor="middle" font-size="10" fill="#c0392b" font-family="JetBrains Mono">S₀</text>
+    <text x="177" y="185" text-anchor="middle" font-size="10" fill="#c0392b" font-family="JetBrains Mono">S₁</text>
+    <text x="292" y="185" text-anchor="middle" font-size="10" fill="#c0392b" font-family="JetBrains Mono">S₂</text>
+    <text x="407" y="185" text-anchor="middle" font-size="10" fill="#c0392b" font-family="JetBrains Mono">S₃</text>
+    <line x1="62" y1="177" x2="62" y2="183" stroke="#c0392b" stroke-width="1.5"/>
+    <line x1="177" y1="177" x2="177" y2="183" stroke="#c0392b" stroke-width="1.5"/>
+    <line x1="292" y1="177" x2="292" y2="183" stroke="#c0392b" stroke-width="1.5"/>
+    <line x1="407" y1="177" x2="407" y2="183" stroke="#c0392b" stroke-width="1.5"/>
+  </svg>
+  <figcaption>圖 14-1　4 位元漣波進位加法器。最低位用 HA，其他位用 FA。每個加法器的 Cout 連到右鄰 FA 的 Cin，進位從左向右漣波傳遞。</figcaption>
+</div>
+
+<h2>三、漣波進位加法器的速度問題</h2>
+<p>漣波進位加法器的結構簡單，但有一個嚴重的效能瓶頸：<strong>進位必須逐位等待</strong>。在計算完成之前，bit 3 的全加器必須等 bit 2 算出進位，bit 2 又必須等 bit 1，bit 1 等 bit 0……</p>
+<div class="code-block"><code><span class="c">// 漣波進位加法器的延遲分析</span>
+
+假設每個閘的傳播延遲 = 1 單位時間（t）
+
+HA（bit 0）：
+  Sum 延遲  = 1t（XOR）
+  Cout 延遲 = 1t（AND）
+
+FA（bit 1）：必須等 C₀ 到達
+  Sum 延遲  = 1t（等 C₀）+ 1t（XOR）= 2t
+  Cout 延遲 = 1t（等 C₀）+ 1t（AND）+ 1t（OR）= 3t
+
+FA（bit 2）：必須等 C₁ 到達
+  Cout 延遲 = 3t + 2t = 5t  ← 每多一位增加 ~2t
+
+n 位元 RCA 的關鍵路徑延遲 ≈ <span class="v">2n - 1</span> 個閘延遲
+
+64 位元加法器 ≈ 127 個閘延遲 → 太慢了！</code></div>
+
+<div class="callout warning">
+  <span class="callout-icon"></span>
+  <p>漣波進位加法器在位元數少時表現良好，但隨著位元數增加，延遲線性增長。現代 64 位元 CPU 如果用 RCA，光加法就會耗掉大量時脈週期。這就是為什麼需要更快的加法器設計——超前進位加法器（CLA）。</p>
+</div>
+
+<h2>四、超前進位加法器（Carry Look-Ahead Adder）</h2>
+<p>超前進位加法器（CLA）的核心思想：<strong>不等低位算完，直接用原始輸入 A 和 B 「預測」每一位的進位</strong>。它引入兩個輔助概念：</p>
+<div class="code-block"><code><span class="c">// 進位產生（Generate）與進位傳播（Propagate）</span>
+
+Generate（Gᵢ）：「這一位自己就能產生進位」
+  Gᵢ = Aᵢ · Bᵢ
+  意思：若 A 和 B 都是 1，不管 Cin 如何，一定產生進位
+
+Propagate（Pᵢ）：「若收到進位，這一位會把它傳遞出去」
+  Pᵢ = Aᵢ + Bᵢ   (有些版本用 Aᵢ ⊕ Bᵢ)
+  意思：若 A 或 B 至少有一個是 1，Cin=1 時進位會傳遞
+
+<span class="c">// 用 G 和 P 直接計算每一位的進位（不需等待！）</span>
+C₀ = Cin  （初始進位）
+C₁ = G₀ + P₀·C₀
+C₂ = G₁ + P₁·C₁ = G₁ + P₁·G₀ + P₁·P₀·C₀
+C₃ = G₂ + P₂·G₁ + P₂·P₁·G₀ + P₂·P₁·P₀·C₀
+<span class="c">// 所有進位都可以同時計算，只需 2 層閘的延遲！</span></code></div>
+
+<div class="callout tip">
+  <span class="callout-icon"></span>
+  <p>CLA 的代價是需要更多閘（面積更大、功耗更高），但把延遲從 O(n) 壓縮到 O(log n)（更精確是接近 O(1)）。現代 CPU 的 ALU 通常採用 CLA 或其衍生設計（如 Kogge-Stone、Brent-Kung 樹狀加法器），在速度和面積之間取得最佳平衡。</p>
+</div>
+
+<h2>五、RCA vs CLA 完整比較</h2>
+<div class="tb-wrap">
+<table>
+  <thead><tr><th>特性</th><th>漣波進位（RCA）</th><th>超前進位（CLA）</th></tr></thead>
+  <tbody>
+    <tr><td>進位計算方式</td><td>逐位串列等待</td><td>所有位元平行計算</td></tr>
+    <tr><td>延遲（n 位元）</td><td>O(n)，線性增長</td><td>O(log n)，對數增長</td></tr>
+    <tr><td>閘數（面積）</td><td>少，結構簡單</td><td>多，結構複雜</td></tr>
+    <tr><td>功耗</td><td>低</td><td>較高</td></tr>
+    <tr><td>設計複雜度</td><td>低，易理解</td><td>高，需要 G/P 邏輯</td></tr>
+    <tr><td>適用場景</td><td>低速/低功耗設計、小位元數</td><td>高效能 CPU、ALU</td></tr>
+    <tr><td>4 位元延遲（閘數）</td><td>約 7t</td><td>約 4t（壓縮 43%）</td></tr>
+    <tr><td>64 位元延遲（閘數）</td><td>約 127t</td><td>約 12t（壓縮 91%）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>六、加法器在 CPU 中的位置</h2>
+<div class="term-grid">
+  <div class="term-card">
+    <div class="term-en">ALU (Arithmetic Logic Unit)</div>
+    <div class="term-zh">算術邏輯單元</div>
+    <div class="term-desc">CPU 的運算核心，包含加法器、比較器、移位器等。所有算術和邏輯運算都在這裡完成，第 23 回將詳述。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Adder Tree</div>
+    <div class="term-zh">加法器樹</div>
+    <div class="term-desc">多個加法器以樹狀結構組合，用於乘法器（多個部分積相加）。n 個數字相加只需 O(log n) 個加法器層次。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Overflow Detection</div>
+    <div class="term-zh">溢位偵測</div>
+    <div class="term-desc">加法器的最終 Cout 和最高位的進位共同決定是否發生溢位。有號數（補數）和無號數的溢位偵測條件不同。</div>
+  </div>
+  <div class="term-card">
+    <div class="term-en">Subtractor via Adder</div>
+    <div class="term-zh">用加法器做減法</div>
+    <div class="term-desc">A - B = A + (~B) + 1（二補數法）。同一個加法器電路加上一個 XOR 控制反相和進位初始值，即可同時做加法和減法。</div>
+  </div>
+</div>
+
+<h2>七、完整 4 位元加法示範（7 + 5 = 12）</h2>
+<div class="code-block"><code><span class="c">// 0111 (7) + 0101 (5) = 1100 (12)，逐位追蹤進位</span>
+
+      C₃  C₂  C₁  C₀(=0)
+       ↓   ↓   ↓   ↓
+  A:  0   1   1   1
+  B:  0   1   0   1
+  ─────────────────
+  S:  1   1   0   0
+  C:  0   1   1   1   ← 向左傳遞
+
+bit 0：A₀=1, B₀=1, Cin=0  → S₀=0, C₀=<span class="bit-1">1</span>
+bit 1：A₁=1, B₁=0, Cin=1  → S₁=0, C₁=<span class="bit-1">1</span>
+bit 2：A₂=1, B₂=1, Cin=1  → S₂=1, C₂=<span class="bit-1">1</span>
+bit 3：A₃=0, B₃=0, Cin=1  → S₃=1, C₃=<span class="bit-0">0</span>  ← 無最終溢位
+
+結果：S₃S₂S₁S₀ = <span class="v">1100</span> = 12 ✓</code></div>
+  `,
+  quizzes: [
+    {
+      q: '漣波進位加法器（RCA）「漣波」一詞指的是什麼現象？',
+      opts: [
+        'A. 輸入訊號像漣波一樣不穩定',
+        'B. 進位從最低位逐級傳遞到最高位，像漣波擴散',
+        'C. 輸出結果像漣波一樣一個個輸出',
+        'D. 加法器的電流像漣波一樣消耗'
+      ],
+      ans: 1,
+      explain: '答案是 B。漣波（Ripple）描述的是進位的傳播方式：每一位的 Cout 連到下一位的 Cin，進位必須從最低位（bit 0）一路「漣波」到最高位。這種串列傳遞導致高位必須等待低位完成計算。'
+    },
+    {
+      q: 'n 位元漣波進位加法器的延遲大約是多少？',
+      opts: ['A. O(1)——與位元數無關', 'B. O(log n)——對數增長', 'C. O(n)——線性增長', 'D. O(n²)——平方增長'],
+      ans: 2,
+      explain: '答案是 C。RCA 的延遲為 O(n)，即線性增長。每增加一個位元，就多需要等待一個全加器的延遲。64 位元的 RCA 需要約 127 個閘延遲，這對現代高速 CPU 來說太慢了。'
+    },
+    {
+      q: '超前進位加法器（CLA）中，「Generate（G）」代表什麼？',
+      opts: [
+        'A. 這一位的 Sum 輸出值',
+        'B. 這一位自己能產生進位（A · B = 1）',
+        'C. 這一位會把收到的進位傳遞出去',
+        'D. 最終的進位輸出（Cout）'
+      ],
+      ans: 1,
+      explain: '答案是 B。Generate（Gᵢ = Aᵢ · Bᵢ）表示「這一位自己就能產生進位」——即 A=1 且 B=1，不論有沒有 Cin，都一定會輸出進位。與之對應的 Propagate（Pᵢ）則表示「若有 Cin 進來，這一位會把進位傳出去」。'
+    },
+    {
+      q: '計算 4 位元加法 1010 + 0110，最高位（bit 3）的 Cout 是多少？',
+      opts: ['A. 0', 'B. 1', 'C. 無法確定，需要知道初始 Cin', 'D. 取決於加法器類型'],
+      ans: 1,
+      explain: '1010 + 0110 = 10000（5 位元結果），即十進位 10+6=16。16 = 2⁴，超出 4 位元範圍，最高位（bit 3）的 Cout = 1（代表有溢位）。逐位計算：bit 0: 0+0=0,C=0；bit 1: 1+1=0,C=1；bit 2: 0+1+1=0,C=1；bit 3: 1+0+1=0,C=1。答案是 B。'
+    },
+    {
+      q: '為什麼可以用加法器來做減法（A - B）？',
+      opts: [
+        'A. 減法和加法的電路完全不同，但 ALU 兩者都有',
+        'B. 把 B 取二補數（~B + 1），再和 A 相加，結果等於 A - B',
+        'C. 把加法器的輸入線互換就能做減法',
+        'D. 減法只需要把進位方向反轉'
+      ],
+      ans: 1,
+      explain: '答案是 B。二補數法：A - B = A + (-B) = A + (~B + 1)。實作上：把 B 的每一位取 NOT（透過 XOR 閘），再把加法器的初始 Cin 設為 1（等同加上 1），就完成二補數轉換。這樣同一個加法器硬體既能做加法也能做減法，只需一個控制訊號切換。'
+    }
+  ]
+},
+
+// ──────────────────────────────
+// 第 15–30 回（Coming Soon）
+// ──────────────────────────────
+...Array.from({length: 16}, (_, i) => ({
+  id: i + 15,
+  title: UPCOMING_TITLES[i + 12],
   tagline: '',
   tags: [],
   content: null,
